@@ -71,6 +71,7 @@ variable {Φ : Type} {R : Type _} [CommRing R] [Fintype Φ] [DecidableEq Φ]
   {n : Φ → Type} [∀ τ : Φ, Fintype (n τ)] [∀ τ : Φ, DecidableEq (n τ)] {κ : Φ → ℕ → ℕ}
   (ξ η : WeylIndexFamily n κ → R)
 
+omit [∀ τ : Φ, DecidableEq (n τ)] in
 /-- The Fock pairing of the polynomial Σ_i (Gξ)_i b_i attached to ξ with b_k is the coordinate k of
 HᵀGξ, where G is the Gram matrix and H the integer matrix of the Fock pairings ⟨b_i, b_j⟩. -/
 lemma fockPairing_toPoly_nablaBasis_eq_mulVec (k : WeylIndexFamily n κ) :
@@ -327,7 +328,7 @@ is zero because G is positive semidefinite. -/
 lemma coe_weylNormSq : weylNormSq ξ = star ξ ⬝ᵥ weylGramOver *ᵥ ξ :=
   (eq_re_of_ofReal_le (weylGramOver_posDef.posSemidef.dotProduct_mulVec_nonneg ξ)).symm
 
-omit [DecidableEq Φ] in
+omit [DecidableEq Φ] [∀ τ : Φ, DecidableEq (n τ)] in
 /-- The complex conjugate of the evaluation vector at y (the values `b_i y` of the basis minor
 products) is the evaluation vector at the conjugate array, since the `b_i` have integer
 coefficients. -/
