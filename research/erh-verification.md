@@ -31,6 +31,11 @@ so `riemannZeta_eq_zero_re` applies. This is a control for the verification
 path using an inherited proof. The pointwise target for general number fields
 is spelled out in [`ERH.Statements`](../src/ERH/Statements.lean).
 
+On revision `49ef49074`, the default Lake build and both axiom printouts
+passed. Comparator matched all six statements and passed its axiom gate.
+Nanoda accepted the six-theorem solution export. Lean's own replay of the
+export is still running.
+
 ## Negative control
 
 In a temporary directory, a candidate with the same explicit theorem type
