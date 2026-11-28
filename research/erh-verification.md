@@ -38,8 +38,11 @@ Both nanoda and Lean's default kernel accepted the six-theorem solution
 export. Comparator exited successfully.
 
 The Milestone 02 configuration also compares the cyclotomic, quadratic,
-cyclotomic-subfield, and abelian theorems. To check the worked examples after
-`lake build`, run:
+cyclotomic-subfield, and abelian theorems. On `ad2707cb3`, Comparator matched
+all eleven statements and passed the axiom gate. Nanoda accepted the export.
+Lean's default-kernel replay was still running at the integration checkpoint.
+
+To check the worked examples after `lake build`, run the following commands.
 
 ```sh
 lake env lean research/ERHFoundationChecks.lean
