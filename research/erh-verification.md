@@ -1,8 +1,8 @@
 # ERH verification
 
 The `ERH` Lake library is included in `lake build`. It contains the independent
-pointwise specification, the continuation comparisons, and the rational-field
-control `ERH.dedekindZetaZerosOnLine_rat`.
+specifications, the continuation comparisons, and the proofs for `ℚ` and
+its finite abelian extensions.
 
 From the repository root, use the pinned toolchain and the cache setup in
 [`CACHE.md`](../CACHE.md):
@@ -15,9 +15,10 @@ PATH="$(lean --print-prefix)/bin:$PATH" lake comparator --config comparator-erh.
 ```
 
 The comparator configuration builds [`ERHChallenge.lean`](../ERHChallenge.lean)
-as the reference and [`ERH.Main`](../src/ERH/Main.lean) as the solution. The new
-reference spells out the rational-field proposition, including the strict strip
-conditions. It imports the inherited `Challenge` for the five upstream
+as the reference and [`ERH.Main`](../src/ERH/Main.lean) as the solution. The
+reference spells out the pointwise propositions and uses the independent
+Formal Conjectures formulation for the public abelian result. It imports the
+inherited `Challenge` for the five upstream
 statements, whose standalone configuration is still `comparator.json`.
 The new configuration requests statement comparison, an axiom check, Lean
 kernel replay, and nanoda replay for the solution export. It uses the pinned
@@ -35,6 +36,18 @@ On revision `49ef49074`, the default Lake build and both axiom printouts
 passed. Comparator matched all six statements and passed its axiom gate.
 Nanoda accepted the six-theorem solution export. Lean's own replay of the
 export is still running.
+
+The Milestone 02 configuration also compares the cyclotomic, quadratic,
+cyclotomic-subfield, and abelian theorems. To check the worked examples after
+`lake build`, run:
+
+```sh
+lake env lean research/ERHFoundationChecks.lean
+lake env lean research/ERHCyclotomicChecks.lean
+lake env lean research/ERHQuadraticChecks.lean
+lake env lean research/ERHCyclotomicSubfieldChecks.lean
+lake env lean research/ERHAbelianChecks.lean
+```
 
 ## Negative control
 

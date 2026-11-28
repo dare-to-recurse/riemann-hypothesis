@@ -7,7 +7,12 @@
     "LFunction_ne_zero_of_half_lt_re",
     "LFunction_eq_zero_re",
     "LFunction_eq_zero_re_of_isPrimitive",
-    "ERH.dedekindZetaZerosOnLine_rat"
+    "ERH.dedekindZetaZerosOnLine_rat",
+    "ERH.dedekindZetaZerosOnLine_of_isCyclotomicExtension",
+    "ERH.dedekindZetaZerosOnLine_quadratic",
+    "ERH.dedekindZetaZerosOnLine_of_cyclotomic_subfield",
+    "ERH.dedekindZetaZerosOnLine_of_isAbelianGalois",
+    "ERH.extendedRiemannHypothesis_of_isAbelianGalois"
   ],
   "definition_names": [],
   "permitted_axioms": [

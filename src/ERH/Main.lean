@@ -1,9 +1,13 @@
 module
 
+public import ERH.Abelian
+public import ERH.Cyclotomic
+public import ERH.CyclotomicSubfields
+public import ERH.Quadratic
 public import ERH.Statements
 public import Main
 
-/-! # Extended Riemann Hypothesis over the rational field -/
+/-! # Public ERH results over ℚ and its finite abelian extensions -/
 
 public section
 
