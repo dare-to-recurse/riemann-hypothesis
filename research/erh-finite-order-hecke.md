@@ -105,3 +105,18 @@ right half-plane away from one. The finite product transfers zeros in
 both directions, including simultaneous zeros. The real cyclic cubic
 subfield of ℚ(ζ₇) exercises the factorization and zero transfer.
 [Lean check](ERHAbelianFactorizationChecks.lean)
+
+## Universal equivalence
+
+Over each base field, the faithful character of the cyclic class field
+pulls back to the original finite-order idèle class character. Any strip
+zero of its primitive L-function is a zero of the top field’s Dedekind
+zeta by the relative product. In the reverse direction, the trivial ray
+character of conductor one recovers the base field’s Dedekind ERH.
+
+The pinned class field construction lives in universe zero. A rational
+algebra isomorphism from a shrunk model transports the Dedekind statement
+to any universe. Inflation to an imprimitive presentation includes the
+finite Euler correction, which is nonvanishing in the strip. Issue #36
+depends on the full Dedekind theorem in #35.
+[Equivalence and corollaries](../src/ERH/HeckeEquivalence.lean)
