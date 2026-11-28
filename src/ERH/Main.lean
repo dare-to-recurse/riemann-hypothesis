@@ -2,6 +2,7 @@ module
 
 public import ERH.Statements
 public import Main
+import ERH.Specification
 
 /-! # Extended Riemann Hypothesis over the rational field -/
 
@@ -23,5 +24,11 @@ theorem dedekindZetaZerosOnLine_rat :
   rintro ⟨n, rfl⟩
   simp [Complex.mul_re] at h₀
   linarith [Nat.cast_nonneg (α := ℝ) n]
+
+/-- The rational field satisfies the adopted Formal Conjectures statement. -/
+theorem extendedRiemannHypothesis_rat :
+    ∀ Z : ℂ → ℂ, IsDedekindZeta ℚ Z →
+      ∀ s : ℂ, 0 < s.re → s.re < 1 → Z s = 0 → s.re = 1 / 2 :=
+  (extendedRiemannHypothesis_iff_dedekindZetaZerosOnLine ℚ).mpr dedekindZetaZerosOnLine_rat
 
 end ERH

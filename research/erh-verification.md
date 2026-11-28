@@ -1,8 +1,9 @@
 # ERH verification
 
 The `ERH` Lake library is included in `lake build`. It contains the independent
-pointwise specification, the continuation comparisons, and the rational-field
-control `ERH.dedekindZetaZerosOnLine_rat`.
+Formal Conjectures specification, the continuation comparisons, and the
+rational-field controls `ERH.extendedRiemannHypothesis_rat` and
+`ERH.dedekindZetaZerosOnLine_rat`.
 
 From the repository root, use the pinned toolchain and the cache setup in
 [`CACHE.md`](../CACHE.md):
@@ -15,9 +16,9 @@ PATH="$(lean --print-prefix)/bin:$PATH" lake comparator --config comparator-erh.
 ```
 
 The comparator configuration builds [`ERHChallenge.lean`](../ERHChallenge.lean)
-as the reference and [`ERH.Main`](../src/ERH/Main.lean) as the solution. The new
-reference spells out the rational-field proposition, including the strict strip
-conditions. It imports the inherited `Challenge` for the five upstream
+as the reference and [`ERH.Main`](../src/ERH/Main.lean) as the solution. The
+reference spells out the rational instances of the Formal Conjectures target
+and its pointwise specialization. It imports the inherited `Challenge` for the five upstream
 statements, whose standalone configuration is still `comparator.json`.
 The new configuration requests statement comparison, an axiom check, Lean
 kernel replay, and nanoda replay for the solution export. It uses the pinned
