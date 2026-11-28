@@ -1,5 +1,6 @@
 import ERH.AbelianRieszBound
 import ERH.DedekindPrimeCriterion
+import ERH.DedekindRieszCriterion
 import ERH.DirichletRieszBound
 import ERH.SymmetricThreePrimeSum
 import ERH.TwistedRieszCriterion
@@ -246,3 +247,8 @@ import ERH.Specification
 #print axioms ERH.dedekindRieszRemainder_eq_sum_primitiveArtin
 #print axioms ERH.dedekindRieszRemainder_eqOn_of_algEquiv
 #print axioms ERH.exists_norm_dedekindRieszRemainder_le_of_isAbelianGalois
+
+#print axioms ERH.integral_dedekindRieszRemainder_mul_cpow
+#print axioms ERH.isPolar_dedekindRieszRemainder
+#print axioms ERH.dedekindZetaC_ne_zero_of_eventually_dedekindRieszRemainder_re_le_rpow
+#print axioms ERH.extendedRiemannHypothesis_of_eventually_dedekindRieszRemainder_re_le
