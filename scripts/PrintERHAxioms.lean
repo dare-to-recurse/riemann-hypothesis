@@ -1,3 +1,4 @@
+import ERH.AbelianFactorization
 import ERH.RayHeckeContinuation
 import ERH.RayThetaCone
 import ERH.RayThetaPoisson
@@ -122,3 +123,20 @@ import ERH.Specification
 #print axioms ERH.analyticAt_heckeLFunctionC_of_primitive
 #print axioms ERH.hasHeckeContinuation
 #print axioms ERH.analyticAt_heckeLFunctionC
+
+#print axioms ERH.artinHeckeCharacter_apply
+#print axioms ERH.artinHeckeCharacter_isFiniteOrder
+#print axioms ERH.ker_artinHeckeCharacter
+#print axioms ERH.artinHeckeCharacter_conductor
+#print axioms ERH.primitiveRayCharacter_artin_weight
+#print axioms ERH.orderOf_frobenius_inertiaQuotient
+#print axioms ERH.abelian_localEulerFactor
+#print axioms ERH.abelian_localEulerFactor_full
+#print axioms ERH.dedekindZeta_hasProd_relative
+#print axioms ERH.prod_eulerFactor_primitiveArtin
+#print axioms ERH.dedekindZeta_eq_prod_primitiveArtinSeries
+#print axioms ERH.LSeries_primitiveArtin_one
+#print axioms ERH.heckeLFunctionC_primitiveArtin_one
+#print axioms ERH.dedekindZetaC_eq_prod_primitiveArtin
+#print axioms ERH.dedekindZetaC_eq_zero_iff_exists_primitiveArtin_zero
+#print axioms ERH.dedekindZetaC_eq_prod_primitiveArtin_of_analyticAt
