@@ -4,8 +4,9 @@ public import ERH.DedekindZeta.EulerProduct
 public import ERH.Statements
 public import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
 public import Mathlib.NumberTheory.NumberField.Cyclotomic.Galois
+import ERH.Cyclotomic
 import ERH.DedekindZeta
-import Main
+import ERH.Specification
 import TauCeti.NumberTheory.NumberField.Cyclotomic.DedekindZeta
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Frobenius
 import TauCeti.NumberTheory.NumberField.Cyclotomic.Ramification
@@ -29,10 +30,12 @@ primitive local factors at each prime dividing the level.
 
 public section
 
-open NumberField Ideal AlgHom IsDedekindDomain
+open NumberField Ideal AlgHom IsDedekindDomain TauCeti.LFunctions
 open scoped NumberField IsMulCommutative
 
 namespace ERH
+
+section
 
 variable {n : ℕ} [NeZero n] {L : Type*} [Field L] [NumberField L]
   [IsCyclotomicExtension {n} ℚ L] [IsAbelianGalois ℚ L]
@@ -171,8 +174,6 @@ private theorem subfield_local_euler (E : IntermediateField ℚ L)
     ← subfield_inertiaDeg_eq_orderOf E hp P, Nat.cast_pow,
     ← Complex.natCast_cpow_natCast_mul p f (-s), Complex.cpow_nat_mul (p : ℂ) f (-s)]
 
-open TauCeti.LFunctions
-
 open scoped Classical in
 /-- The zeta function of a cyclotomic subfield matched to the level-`n` Dirichlet factors in
 the annihilator of its fixing subgroup. The finite correction records all primes dividing
@@ -230,18 +231,23 @@ theorem exists_analytic_factor_cyclotomicSubfield (n : ℕ) [NeZero n]
       ← Finset.prod_filter_mul_prod_filter_not Finset.univ (· ∈ Y), ← hE]
     ring
 
-omit [IsAbelianGalois ℚ L] in
+end
+
 /-- Every subfield of a finite rational cyclotomic field satisfies pointwise ERH. -/
 theorem dedekindZetaZerosOnLine_of_cyclotomic_subfield (n : ℕ) [NeZero n]
     (L : Type*) [Field L] [NumberField L] [IsCyclotomicExtension {n} ℚ L]
     (E : IntermediateField ℚ L) :
     ∀ s : ℂ, 0 < s.re → s.re < 1 → dedekindZetaC E s = 0 → s.re = 1 / 2 := by
   intro s hs₀ hs₁ hz
-  have : IsAbelianGalois ℚ L := IsCyclotomicExtension.isAbelianGalois {n} ℚ L
-  have hs : s ≠ 1 := by rintro rfl; simp at hs₁
-  have h := dedekindZetaC_mul_levelCorrection_eq_prod_cyclotomicSubfield (n := n) E hs₀ hs
-  rw [hz, zero_mul] at h
-  obtain ⟨χ, -, hχ⟩ := Finset.prod_eq_zero_iff.mp h.symm
-  exact LFunction_eq_zero_re n χ s hs₀ hs₁ hχ
+  obtain ⟨H, -, hFactor⟩ := exists_analytic_factor_cyclotomicSubfield n E
+  apply dedekindZetaZerosOnLine_of_isCyclotomicExtension n L s hs₀ hs₁
+  rw [hFactor s hs₀ hs₁, hz, zero_mul]
+
+/-- Every subfield of a finite rational cyclotomic field satisfies the adopted ERH statement. -/
+theorem extendedRiemannHypothesis_of_cyclotomic_subfield (n : ℕ) [NeZero n]
+    (L : Type*) [Field L] [NumberField L] [IsCyclotomicExtension {n} ℚ L]
+    (E : IntermediateField ℚ L) : ExtendedRiemannHypothesis E :=
+  (extendedRiemannHypothesis_iff_dedekindZetaZerosOnLine E).mpr
+    (dedekindZetaZerosOnLine_of_cyclotomic_subfield n L E)
 
 end ERH

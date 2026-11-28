@@ -16,3 +16,13 @@ import ERH.Specification
 #print axioms ERH.extendedRiemannHypothesis_of_isCyclotomicExtension
 #print axioms ERH.dedekindZetaZerosOnLine_quadratic
 #print axioms ERH.extendedRiemannHypothesis_quadratic
+#print axioms ERH.dedekindZeta_hasProd_rationalPrime
+#print axioms ERH.dedekindZetaLevelCorrection_ne_zero
+#print axioms ERH.dedekindZeta_hasProd_rationalPrime_away
+#print axioms ERH.analyticAt_dedekindZetaLevelCorrection
+#print axioms ERH.dedekindZeta_mul_levelCorrection_eq_prod_LFunction_of_local
+#print axioms ERH.dedekindZetaC_mul_levelCorrection_eq_prod_LFunction_of_local
+#print axioms ERH.dedekindZetaC_mul_levelCorrection_eq_prod_cyclotomicSubfield
+#print axioms ERH.exists_analytic_factor_cyclotomicSubfield
+#print axioms ERH.dedekindZetaZerosOnLine_of_cyclotomic_subfield
+#print axioms ERH.extendedRiemannHypothesis_of_cyclotomic_subfield
