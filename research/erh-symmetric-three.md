@@ -22,3 +22,11 @@ roots of `X³ − 2` and identifies the fixed fields using that labeling.
 The cubic field adjoins the chosen root. The quadratic field adjoins a
 square root of the polynomial discriminant `−108`, and scaling it by
 `1/6` identifies the field with ℚ(√−3).
+
+[`ERH.SymmetricThreeFactorization`](../src/ERH/SymmetricThreeFactorization.lean)
+applies the relative abelian factorization to the cyclic cubic layer.
+`ERH.dedekindZetaC_s3_eq_mul_cubicFactors` identifies the three factors in
+the strip under `ERH.HasPrimitiveHeckeContinuation` over the quadratic
+base. The two nontrivial factors are the primitive pullbacks of a character
+and its inverse. The equality of those factors and the identity for the
+nonnormal cubic field remain to be proved.
