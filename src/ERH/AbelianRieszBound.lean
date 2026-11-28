@@ -2,6 +2,7 @@ module
 
 public import ERH.AbelianFactorization
 public import ERH.DirichletRieszBound
+import ERH.DedekindRieszTransform
 public import TauCeti.NumberTheory.LFunctions.DedekindZeta.RieszMellin
 import ERH.DedekindZeta
 import Mathlib.Algebra.Algebra.Shrink
@@ -161,14 +162,6 @@ private theorem dedekindRieszMellin_eq_sum_artin {s : ℂ} (hs : 1 < s.re) :
   change _ = (∑ ψ ∈ t, rieszRemainderMellin (artinL ψ) s) + _
   rw [Finset.sum_congr rfl hψ, ← Finset.sum_div, Finset.sum_sub_distrib, ← Finset.mul_sum]
   ring
-
-private theorem integral_dedekindRieszRemainder_mul_cpow (K : Type*) [Field K] [NumberField K]
-    {s : ℂ} (hs : 1 < s.re) :
-    (∫ y in Ioi (1 : ℝ), (1 : PrimitiveRayClassCharacter K).rieszRemainder y *
-      (y : ℂ) ^ (-s - 1)) = rieszRemainderMellin (dedekindZetaC K) s := by
-  simpa only [PrimitiveRayClassCharacter.rieszRemainder_one, ofReal_sub, ofReal_mul,
-    ofReal_add, ofReal_one, mul_comm] using
-    (integrableOn_and_integral_rieszSum_normCoeff_vonMangoldt_add_mul_cpow K hs).2
 
 private theorem integral_ratRieszRemainder_mul_cpow (χ : PrimitiveRayClassCharacter ℚ)
     {s : ℂ} (hs : 1 < s.re) :
