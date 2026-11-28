@@ -26,3 +26,5 @@ import ERH.Specification
 #print axioms ERH.exists_analytic_factor_cyclotomicSubfield
 #print axioms ERH.dedekindZetaZerosOnLine_of_cyclotomic_subfield
 #print axioms ERH.extendedRiemannHypothesis_of_cyclotomic_subfield
+#print axioms ERH.dedekindZetaZerosOnLine_of_isAbelianGalois
+#print axioms ERH.extendedRiemannHypothesis_of_isAbelianGalois
