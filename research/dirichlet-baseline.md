@@ -28,7 +28,7 @@ PATH="$(lean --print-prefix)/bin:$PATH" lake comparator --config comparator.json
 | `lake exe cache get` | Passed with network access outside the default execution sandbox. Restored 802 project modules from the record for build inputs matching `7fbd6b29088aa33ec2141494a0b7101098acce71`, with SHA-256 checks and `lake build --no-build`. |
 | `lake build` | Passed with the restored cache. Inherited linter warnings were replayed. No default build module reported `sorry`. |
 | `lake env lean scripts/PrintAxioms.lean` | All five declarations printed exactly `[propext, Classical.choice, Quot.sound]`. |
-| Comparator with nanoda | The default execution sandbox blocked Comparator's nested `bwrap` network namespace. Outside that sandbox, Comparator built both targets, matched all five statements, and passed the axiom check. Nanoda accepted the solution. Lean's kernel replay is pending. |
+| Comparator with nanoda | The default execution sandbox blocked Comparator's nested `bwrap` network namespace. Outside that sandbox, Comparator built both targets, matched all five statements, and passed the axiom check. Nanoda and Lean's kernel accepted the solution. |
 
 The first cache restore and the first `lake build` stopped during dependency
 resolution because the default execution sandbox could not resolve `github.com`.
