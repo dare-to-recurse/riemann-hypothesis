@@ -18,6 +18,20 @@ statement. Lean checks this and the nontrivial inflation of the modulo-four
 character to modulus twelve in
 [`ERHFiniteOrderHeckeChecks.lean`](ERHFiniteOrderHeckeChecks.lean).
 
+## Cyclic class fields
+
+`ERH.heckeClassField` applies the pinned global class field correspondence to
+the open finite-index kernel, and
+`ERH.heckeClassFieldGaloisEquiv` identifies its Galois group with the finite
+cyclic image. The faithful character has full order and pulls back to the
+original character under arithmetic reciprocity. The construction compares
+finite conductor exponents, uniformizer values, and real sign parity with
+the local class field description. Its field types are in universe zero,
+as required by the pinned global class field correspondence.
+[`ERHCyclicClassFieldChecks.lean`](ERHCyclicClassFieldChecks.lean) checks both
+the degree-one quotient and the nonfaithful character on the ray class group
+of modulus twelve.
+
 ## Continuation needed for relative abelian factorization
 
 The pinned `Hecke.ModulusOne` proves continuation for all ordinary ideal class
