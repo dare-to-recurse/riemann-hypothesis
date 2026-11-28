@@ -10,7 +10,9 @@
     "ERH.dedekindZetaZerosOnLine_rat",
     "ERH.extendedRiemannHypothesis_rat",
     "ERH.dedekindZetaZerosOnLine_of_isCyclotomicExtension",
-    "ERH.extendedRiemannHypothesis_of_isCyclotomicExtension"
+    "ERH.extendedRiemannHypothesis_of_isCyclotomicExtension",
+    "ERH.dedekindZetaZerosOnLine_quadratic",
+    "ERH.extendedRiemannHypothesis_quadratic"
   ],
   "definition_names": [],
   "permitted_axioms": [
