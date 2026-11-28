@@ -337,10 +337,23 @@ jobs:
             ERH.relativeFixedFieldEulerFactor_def \
             ERH.relativeFixedFieldEulerFactor_eq_inv_inertiaCycleFactor \
             ERH.relativeFixedFieldEulerFactor_mul_sq_eq_of_fixedBy_add_twice_eq \
-            ERH.s3_fixedBy_coset_relation > expected-erh-axioms.log
+            ERH.s3_fixedBy_coset_relation \
+            ERH.exists_s3_nontrivial_character \
+            ERH.s3_character_cases \
+            ERH.s3_character_inv_ne \
+            ERH.orderOf_s3_character \
+            ERH.s3ArtinRayCharacter \
+            ERH.dedekindZetaC_s3_eq_mul_cubicFactors \
+            ERH.dedekindZetaC_s3_eq_mul_cubicFactors_of_analyticAt \
+            ERH.rayClassCharacter_hasProd_eulerFactor > expected-erh-axioms.log
+          printf "%s\n" "'ERH.under_map_of_compatible_equiv' depends on axioms: [propext, Quot.sound]" >> expected-erh-axioms.log
+          printf "'%s' $axioms\n" \
+            ERH.isArithFrobAt_map_of_compatible_equiv \
+            ERH.heckeLFunctionC_s3_inv \
+            ERH.dedekindZetaC_s3_eq_mul_cubicFactor_sq >> expected-erh-axioms.log
           # Lean wraps the axiom list for declarations with long names.
           if ! diff -u expected-erh-axioms.log <(sed -z 's/\n \+/ /g' erh-axioms.log); then
-            echo "::error::The ERH declarations must depend on exactly propext, Classical.choice and Quot.sound."
+            echo "::error::The ERH axioms must match the expected lists."
             exit 1
           fi
 

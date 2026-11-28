@@ -1,3 +1,4 @@
+import ERH.SymmetricThreeConjugation
 import ERH.FixedFieldEulerProduct
 import ERH.SymmetricThreeCosets
 import ERH.SymmetricThreeCharacters
@@ -189,3 +190,16 @@ import ERH.Specification
 #print axioms ERH.relativeFixedFieldEulerFactor_eq_inv_inertiaCycleFactor
 #print axioms ERH.relativeFixedFieldEulerFactor_mul_sq_eq_of_fixedBy_add_twice_eq
 #print axioms ERH.s3_fixedBy_coset_relation
+
+#print axioms ERH.exists_s3_nontrivial_character
+#print axioms ERH.s3_character_cases
+#print axioms ERH.s3_character_inv_ne
+#print axioms ERH.orderOf_s3_character
+#print axioms ERH.s3ArtinRayCharacter
+#print axioms ERH.dedekindZetaC_s3_eq_mul_cubicFactors
+#print axioms ERH.dedekindZetaC_s3_eq_mul_cubicFactors_of_analyticAt
+#print axioms ERH.rayClassCharacter_hasProd_eulerFactor
+#print axioms ERH.under_map_of_compatible_equiv
+#print axioms ERH.isArithFrobAt_map_of_compatible_equiv
+#print axioms ERH.heckeLFunctionC_s3_inv
+#print axioms ERH.dedekindZetaC_s3_eq_mul_cubicFactor_sq
