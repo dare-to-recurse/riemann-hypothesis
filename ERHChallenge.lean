@@ -34,3 +34,15 @@ theorem ERH.dedekindZetaZerosOnLine_quadratic (K : Type*) [Field K] [NumberField
 theorem ERH.extendedRiemannHypothesis_quadratic (K : Type*) [Field K] [NumberField K]
     (hK : Module.finrank ℚ K = 2) : ERH.ExtendedRiemannHypothesis K := by
   sorry
+
+theorem ERH.dedekindZetaZerosOnLine_of_cyclotomic_subfield (n : ℕ) [NeZero n]
+    (L : Type*) [Field L] [NumberField L] [IsCyclotomicExtension {n} ℚ L]
+    (E : IntermediateField ℚ L) :
+    ∀ s : ℂ, 0 < s.re → s.re < 1 → TauCeti.LFunctions.dedekindZetaC E s = 0 →
+      s.re = 1 / 2 := by
+  sorry
+
+theorem ERH.extendedRiemannHypothesis_of_cyclotomic_subfield (n : ℕ) [NeZero n]
+    (L : Type*) [Field L] [NumberField L] [IsCyclotomicExtension {n} ℚ L]
+    (E : IntermediateField ℚ L) : ERH.ExtendedRiemannHypothesis E := by
+  sorry

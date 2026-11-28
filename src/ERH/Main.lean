@@ -1,6 +1,7 @@
 module
 
 public import ERH.Cyclotomic
+public import ERH.CyclotomicSubfields
 public import ERH.Quadratic
 public import ERH.Rational
 
