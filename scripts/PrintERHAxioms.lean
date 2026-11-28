@@ -1,3 +1,4 @@
+import ERH.RayHeckeContinuation
 import ERH.RayThetaCone
 import ERH.RayThetaPoisson
 import ERH.CyclicClassField
@@ -88,3 +89,36 @@ import ERH.Specification
 #print axioms ERH.weighted_heckeTheta_eq_residuePoisson
 #print axioms ERH.residueThetaDualCoefficient_zero
 #print axioms ERH.exists_norm_weighted_heckeTheta_sub_zeroMode_surfaceScale_le
+
+#print axioms ERH.heckeLFunctionC_eq_LSeries_of_hasHeckeContinuation
+#print axioms ERH.analyticAt_heckeLFunctionC_rat
+#print axioms ERH.HasPrimitiveHeckeContinuation.hasHeckeContinuation
+#print axioms ERH.HasPrimitiveHeckeContinuation.analyticAt
+#print axioms ERH.hasPrimitiveHeckeContinuation_rat
+#print axioms ERH.differentiable_twoEndpointMellin_integrals
+#print axioms ERH.meromorphic_twoEndpointMellin
+#print axioms ERH.analyticAt_twoEndpointMellin
+#print axioms ERH.hasMellin_twoEndpointMellin
+#print axioms ERH.isBigO_rpow_of_isBigO_inv_exp
+#print axioms ERH.weightedSurfaceKernel_eq_integral
+#print axioms ERH.continuousOn_weightedSurfaceKernel
+#print axioms ERH.isBigO_weightedSurfaceKernel_sub_const_atTop
+#print axioms ERH.isBigO_weightedSurfaceKernel_sub_zeroMode_atZero
+#print axioms ERH.hasMellin_weightedSurfaceKernel_sub_const
+#print axioms ERH.meromorphic_rayThetaConeContinuation
+#print axioms ERH.analyticAt_rayThetaConeContinuation
+#print axioms ERH.rayThetaConeContinuation_eq_integral
+#print axioms ERH.exists_integralIdeal_representative_primeTo
+#print axioms ERH.rayInverseClassRepresentative_class
+#print axioms ERH.rayIdealWeight_ne_zero
+#print axioms ERH.meromorphic_rayThetaClassNormalizer
+#print axioms ERH.primitiveRayHeckeClassContinuation_eq_tsum
+#print axioms ERH.meromorphic_primitiveRayHeckeContinuation
+#print axioms ERH.analyticAt_primitiveRayHeckeContinuation
+#print axioms ERH.primitiveRayHeckeContinuation_eq_LSeries
+#print axioms ERH.hasHeckeContinuation_of_isPrimitive
+#print axioms ERH.analyticAt_heckeLFunctionC_of_isPrimitive
+#print axioms ERH.hasPrimitiveHeckeContinuation
+#print axioms ERH.analyticAt_heckeLFunctionC_of_primitive
+#print axioms ERH.hasHeckeContinuation
+#print axioms ERH.analyticAt_heckeLFunctionC

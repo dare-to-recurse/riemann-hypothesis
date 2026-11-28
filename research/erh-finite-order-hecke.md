@@ -70,3 +70,21 @@ residue mean. After subtracting the zero mode, the weighted kernel has
 uniform small-radius bound `C u⁻¹ᐟ² exp(−c u⁻¹ᐟᵈ)` on the norm-one
 section, where `u` is the archimedean norm and `d = [K : ℚ]`.
 [Poisson expansion and decay](../src/ERH/RayThetaPoisson.lean)
+
+## Meromorphic continuation
+
+The split Mellin transform integrates the rapidly decaying remainders on
+each side of one and adds the two explicit terms removed at the endpoints.
+The resulting function continues the weighted ray theta cone integral
+and is analytic away from zero and one.
+[Split Mellin](../src/ERH/SplitMellin.lean) ·
+[Ray theta cone](../src/ERH/RayThetaMellin.lean)
+
+For each ordinary ideal class, an integral representative of the inverse
+class can be chosen prime to the modulus. Dividing its continued cone
+integral by the nonzero norm, gamma, torsion, and ideal weight factors
+recovers the class’s contribution on `Re(s) > 1`. Summing over the finite
+class group gives the defining Dirichlet series there and identifies the
+canonical continued function. The same argument proves strip holomorphy.
+The imprimitive presentation follows by adding its finite Euler correction.
+[Global continuation](../src/ERH/RayHeckeContinuation.lean)

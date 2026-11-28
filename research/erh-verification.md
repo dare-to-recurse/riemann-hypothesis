@@ -4,14 +4,14 @@ The `ERH` Lake library is included in `lake build`. It contains the independent
 Formal Conjectures specification, the continuation comparisons, and the
 theorems for the rational field and all finite abelian extensions of it.
 
-Run local Lean commands from the repository root in a systemd user unit with
-at most 64 GB of RAM and no swap. Use the pinned toolchain and the documented
-[cache setup](../CACHE.md).
+Run local Lean verification from the repository root in a systemd user scope
+with a 32 GiB memory limit and swap disabled. Run at most three commands at
+once and use separate build trees for concurrent commands that compile files.
+Use the pinned toolchain and the documented [cache setup](../CACHE.md).
 
 ```sh
 lean_limited() {
-  systemd-run --user --wait --pipe --collect --quiet --working-directory="$PWD" \
-    -p MemoryMax=64000000000 -p MemorySwapMax=0 --setenv="PATH=$PATH" "$@"
+  systemd-run --user --scope --quiet -p MemoryMax=32G -p MemorySwapMax=0 -- "$@"
 }
 
 lean_limited lake build
