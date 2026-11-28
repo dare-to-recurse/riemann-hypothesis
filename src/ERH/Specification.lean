@@ -5,7 +5,7 @@ public import TauCeti.NumberTheory.LFunctions.Zeros.RiemannHypotheses
 import TauCeti.Analysis.Meromorphic.Order
 import TauCeti.NumberTheory.LFunctions.DedekindZeta.Completed
 
-/-! # Equivalence of the divisor and pointwise ERH statements -/
+/-! # Equivalences between ERH statements -/
 
 public section
 
@@ -35,5 +35,30 @@ theorem dedekindERH_iff_dedekindZetaZerosOnLine (K : Type*) [Field K] [NumberFie
     obtain ⟨⟨h0, h1⟩, _⟩ := hs
     have hs : s ≠ 1 := by rintro rfl; simp at h1
     exact h s h0 h1 ((divisor_pos_iff_dedekindZetaC_eq_zero K hs).1 hd)
+
+/-- Tau Ceti's continued Dedekind zeta satisfies the Formal Conjectures continuation predicate. -/
+theorem isDedekindZeta_dedekindZetaC (K : Type*) [Field K] [NumberField K] :
+    IsDedekindZeta K (dedekindZetaC K) := by
+  refine ⟨?_, fun _ hs ↦ dedekindZetaC_eq_dedekindZeta K hs⟩
+  intro s hs
+  have hAnalytic := analyticAt_dedekindZetaC K (mem_compl_singleton_iff.mp hs)
+  exact hAnalytic.differentiableAt.differentiableWithinAt
+
+/-- Existence and uniqueness of the continuation identify the Formal Conjectures statement
+with the pointwise one for Tau Ceti's continued Dedekind zeta. -/
+theorem extendedRiemannHypothesis_iff_dedekindZetaZerosOnLine
+    (K : Type*) [Field K] [NumberField K] :
+    ExtendedRiemannHypothesis K ↔ DedekindZetaZerosOnLine K := by
+  constructor
+  · intro h
+    exact h (dedekindZetaC K) (isDedekindZeta_dedekindZetaC K)
+  · intro h Z hZ s h₀ h₁ hz
+    have hs : s ≠ 1 := by
+      rintro rfl
+      simp at h₁
+    have hEq := eqOn_dedekindZetaC_of_eqOn_dedekindZeta K
+      (fun z hz ↦ hZ.1.analyticOnNhd isOpen_compl_singleton z (mem_compl_singleton_iff.mpr hz))
+      (fun z hz ↦ hZ.2 z hz)
+    exact h s h₀ h₁ ((hEq (mem_compl_singleton_iff.mpr hs)).symm.trans hz)
 
 end ERH
