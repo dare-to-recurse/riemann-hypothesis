@@ -2,8 +2,8 @@ module
 
 public import ERH.Statements
 public import TauCeti.NumberTheory.LFunctions.Zeros.RiemannHypotheses
+import ERH.DedekindZeta
 import TauCeti.Analysis.Meromorphic.Order
-import TauCeti.NumberTheory.LFunctions.DedekindZeta.Completed
 
 /-! # Equivalences between ERH statements -/
 
@@ -35,6 +35,23 @@ theorem dedekindERH_iff_dedekindZetaZerosOnLine (K : Type*) [Field K] [NumberFie
     obtain ⟨⟨h0, h1⟩, _⟩ := hs
     have hs : s ≠ 1 := by rintro rfl; simp at h1
     exact h s h0 h1 ((divisor_pos_iff_dedekindZetaC_eq_zero K hs).1 hd)
+
+/-- The completed Dedekind functional equation reflects zeros within the critical strip.
+Consequently, zero-freeness in its right half implies the pointwise ERH statement. -/
+theorem dedekindZetaZerosOnLine_of_rightStrip_ne_zero (K : Type*) [Field K] [NumberField K]
+    (h : ∀ s : ℂ, 1 / 2 < s.re → s.re < 1 → dedekindZetaC K s ≠ 0) :
+    DedekindZetaZerosOnLine K := by
+  intro s h₀ h₁ hs
+  rcases lt_trichotomy s.re (1 / 2) with hlt | heq | hgt
+  · have hreflect₀ : 1 / 2 < (1 - s).re := by simp only [Complex.sub_re, Complex.one_re]; linarith
+    have hreflect₁ : (1 - s).re < 1 := by simp only [Complex.sub_re, Complex.one_re]; linarith
+    have hpos : 0 < (1 - s).re := by linarith
+    refine (h (1 - s) hreflect₀ hreflect₁ ?_).elim
+    apply (dedekindZetaC_eq_zero_iff_completed K hpos hreflect₁).mpr
+    rw [completedDedekindZeta_one_sub]
+    exact (dedekindZetaC_eq_zero_iff_completed K h₀ h₁).mp hs
+  · exact heq
+  · exact (h s hgt h₁ hs).elim
 
 /-- Tau Ceti's continued Dedekind zeta satisfies the Formal Conjectures continuation predicate. -/
 theorem isDedekindZeta_dedekindZetaC (K : Type*) [Field K] [NumberField K] :

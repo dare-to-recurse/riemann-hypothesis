@@ -1,3 +1,4 @@
+import ERH.DedekindPrimeCriterion
 import ERH.SymmetricThreePrimeSum
 import ERH.FixedFieldEulerProduct
 import ERH.SymmetricThreeCosets
@@ -218,3 +219,8 @@ import ERH.Specification
 #print axioms ERH.heckeLFunctionC_ne_zero_of_vonMangoldtSum_isBigO
 #print axioms ERH.heckeGRH_s3_of_rightStrip_ne_zero
 #print axioms ERH.heckeGRH_s3_of_vonMangoldtSum_isBigO
+
+#print axioms ERH.dedekindZetaZerosOnLine_of_rightStrip_ne_zero
+#print axioms ERH.analyticAt_primePsiErrorTransform_of_isBigO
+#print axioms ERH.zeroFreeRightOf_dedekindZetaC_of_primePsi_sub_isBigO
+#print axioms ERH.extendedRiemannHypothesis_of_primePsi_sub_isBigO
