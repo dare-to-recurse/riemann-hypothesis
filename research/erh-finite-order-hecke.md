@@ -88,3 +88,20 @@ class group gives the defining Dirichlet series there and identifies the
 canonical continued function. The same argument proves strip holomorphy.
 The imprimitive presentation follows by adding its finite Euler correction.
 [Global continuation](../src/ERH/RayHeckeContinuation.lean)
+
+## Relative abelian factorization
+
+[`ERH.AbelianArtin`](../src/ERH/AbelianArtin.lean) identifies the conductor of
+each Artin pullback with that of its kernel field. At each finite prime, a
+character nontrivial on inertia has primitive weight zero. A character
+trivial on inertia has the arithmetic Frobenius value of the unramified
+kernel field at that prime.
+
+[`ERH.AbelianFactorization`](../src/ERH/AbelianFactorization.lean) computes
+the product of Euler factors by passing to the inertia quotient. It proves
+the exact relative zeta product on `Re(s) > 1` with the base zeta as its
+trivial factor. Meromorphic uniqueness gives the identity on the open
+right half-plane away from one. The finite product transfers zeros in
+both directions, including simultaneous zeros. The real cyclic cubic
+subfield of ℚ(ζ₇) exercises the factorization and zero transfer.
+[Lean check](ERHAbelianFactorizationChecks.lean)

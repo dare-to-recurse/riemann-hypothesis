@@ -54,6 +54,19 @@ After building `ERH.Main`, check the abelian theorem on the trivial extension
 and the proper cubic real subfield of `ℚ(ζ₇)` with
 `lean_limited lake env lean research/ERHAbelianChecks.lean`.
 
+The primitive continuation and relative abelian zeta product also have a
+separate reference and Comparator configuration. The default build excludes
+the reference's expected `sorry` diagnostics.
+[Reference](../ERHArtinChallenge.lean) · [Configuration](../comparator-erh-artin.json)
+
+```sh
+lean_limited lake env lean research/ERHAbelianFactorizationChecks.lean
+lean_limited bash -euc '
+  export PATH="$(lean --print-prefix)/bin:$PATH"
+  lake comparator --config comparator-erh-artin.json
+'
+```
+
 ## Negative control
 
 In a temporary directory, a candidate for `ERH.extendedRiemannHypothesis_rat`
