@@ -12,3 +12,5 @@ import ERH.Specification
 #print axioms ERH.dedekindZetaC_eq_of_algEquiv
 #print axioms ERH.dedekindZetaZerosOnLine_rat
 #print axioms ERH.extendedRiemannHypothesis_rat
+#print axioms ERH.dedekindZetaZerosOnLine_of_isCyclotomicExtension
+#print axioms ERH.extendedRiemannHypothesis_of_isCyclotomicExtension

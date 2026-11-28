@@ -1,10 +1,11 @@
 module
 
+public import ERH.Cyclotomic
 public import ERH.Statements
 public import Main
 import ERH.Specification
 
-/-! # Extended Riemann Hypothesis over the rational field -/
+/-! # Public results on the Extended Riemann Hypothesis -/
 
 public section
 
