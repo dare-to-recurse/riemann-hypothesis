@@ -1,0 +1,178 @@
+import ERH.SymmetricThreePrimeSum
+import Mathlib.Data.ZMod.Basic
+import TauCeti.RingTheory.Polynomial.FactorDegrees
+import TauCeti.FieldTheory.GaloisGroups.Cubic
+import TauCeti.FieldTheory.Galois.FixedField
+import TauCeti.FieldTheory.GaloisGroups.Discriminant.Field
+import TauCeti.NumberTheory.NumberField.SplittingField
+import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
+
+/-! The real quadratic resolvent and finite factorization checks used in the
+prime-sum investigation. -/
+
+noncomputable section
+
+open Polynomial Equiv Equiv.Perm IntermediateField MulAction TauCeti NumberField
+
+namespace ERH
+
+local instance : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+local instance : Fact (Nat.Prime 7) := ⟨by decide⟩
+
+/-- An S₃ cubic with positive nonsquare discriminant. -/
+abbrev realResolventCubic : ℚ[X] := X ^ 3 - 4 * X - 1
+
+abbrev RealResolventSplittingField := realResolventCubic.SplittingField
+
+theorem realResolventCubic_discr : realResolventCubic.discr = 229 := by
+  rw [discr_of_degree_eq_three (by unfold realResolventCubic; compute_degree!)]
+  simp only [realResolventCubic, coeff_sub, coeff_X_pow, coeff_X, coeff_one, coeff_ofNat_mul]
+  norm_num
+
+/-- The monic cubic is irreducible over ℚ because its reduction modulo 3 has no roots. -/
+theorem realResolventCubic_irreducible : Irreducible realResolventCubic := by
+  have h := Monic.irreducible_map_of_natDegree_eq_three (K := ℚ)
+    (g := (X ^ 3 - 4 * X - 1 : ℤ[X])) (by monicity!) (by compute_degree!) fun m hm => by
+      have h3 := congrArg (Int.cast : ℤ → ZMod 3) hm
+      push_cast [eval_sub, eval_pow, eval_X, eval_mul, eval_one, eval_ofNat] at h3
+      generalize (m : ZMod 3) = y at h3
+      revert y
+      decide
+  simpa [realResolventCubic] using h
+
+private theorem realResolventCubic_hasGaloisLabel :
+    HasGaloisLabel realResolventCubic (⟨1, by simp⟩ : TransitiveGroupIndex 3) := by
+  apply (hasGaloisLabel_three_one_iff (F := ℚ) (by simp)).mpr
+  refine ⟨realResolventCubic_irreducible, by unfold realResolventCubic; compute_degree!, ?_⟩
+  rw [realResolventCubic_discr]
+  norm_num
+
+private theorem realResolventCubic_natCard_gal : Nat.card realResolventCubic.Gal = 6 := by
+  rw [realResolventCubic_hasGaloisLabel.natCard_gal, natCard_referenceSubgroup_three_one]
+
+private instance : Fact ((realResolventCubic.map (algebraMap ℚ RealResolventSplittingField)).Splits) :=
+  ⟨SplittingField.splits realResolventCubic⟩
+
+private instance : IsGalois ℚ RealResolventSplittingField :=
+  IsGalois.of_separable_splitting_field realResolventCubic_irreducible.separable
+
+private theorem realResolventCubic_degree : realResolventCubic.natDegree = 3 :=
+  realResolventCubic_hasGaloisLabel.natDegree_eq
+
+private def realResolventCubicRootNumbering : realResolventCubic.rootSet RealResolventSplittingField ≃ Fin 3 :=
+  Fintype.equivFinOfCardEq
+    ((card_rootSet_eq_natDegree realResolventCubic_irreducible.separable
+      (SplittingField.splits realResolventCubic)).trans realResolventCubic_degree)
+
+private def realResolventCubicPermutation : Gal(RealResolventSplittingField/ℚ) →* Equiv.Perm (Fin 3) :=
+  realResolventCubicRootNumbering.permCongrHom.toMonoidHom.comp
+    ((Gal.galActionHom realResolventCubic RealResolventSplittingField).comp (Gal.restrict realResolventCubic RealResolventSplittingField))
+
+def realResolventCubicGaloisEquiv : Gal(RealResolventSplittingField/ℚ) ≃* Equiv.Perm (Fin 3) := by
+  have hRest : Function.Injective (Gal.restrict realResolventCubic RealResolventSplittingField) :=
+    Finite.injective_iff_surjective.mpr (Gal.restrict_surjective realResolventCubic RealResolventSplittingField)
+  have hInj : Function.Injective realResolventCubicPermutation :=
+    realResolventCubicRootNumbering.permCongrHom.injective.comp
+      ((Gal.galActionHom_injective realResolventCubic RealResolventSplittingField).comp hRest)
+  apply MulEquiv.ofBijective realResolventCubicPermutation
+  apply (Nat.bijective_iff_injective_and_card _).mpr
+  refine ⟨hInj, ?_⟩
+  change Nat.card realResolventCubic.Gal = _
+  rw [realResolventCubic_natCard_gal, Nat.card_perm, Nat.card_fin]
+  decide
+
+private theorem realResolventCubicGaloisEquiv_apply (σ : Gal(RealResolventSplittingField/ℚ)) :
+    realResolventCubicGaloisEquiv σ = realResolventCubicRootNumbering.permCongr
+      (Gal.galActionHom realResolventCubic RealResolventSplittingField (Gal.restrict realResolventCubic RealResolventSplittingField σ)) :=
+  rfl
+
+private theorem realResolventCubicQuadraticField_eq_discrField :
+    s3QuadraticField realResolventCubicGaloisEquiv = discrField realResolventCubic RealResolventSplittingField := by
+  classical
+  rw [← fixedField_evenAutSubgroup realResolventCubic_irreducible.separable (by simp)]
+  change fixedField ((alternatingGroup (Fin 3)).comap realResolventCubicGaloisEquiv.toMonoidHom) = _
+  apply congrArg fixedField
+  ext σ
+  rw [Subgroup.mem_comap, MulEquiv.coe_toMonoidHom, realResolventCubicGaloisEquiv_apply, mem_alternatingGroup, sign_permCongr]
+  rfl
+
+/-- The alternating fixed field is generated by a square root of 229. -/
+theorem realResolventCubicQuadraticField_eq_adjoin_sqrt229 :
+    ∃ d : RealResolventSplittingField, d ^ 2 = algebraMap ℚ RealResolventSplittingField 229 ∧
+      s3QuadraticField realResolventCubicGaloisEquiv = ℚ⟮d⟯ := by
+  obtain ⟨e⟩ := nonempty_rootSet_equiv_fin (p := realResolventCubic)
+    realResolventCubic_irreducible.separable (SplittingField.splits realResolventCubic)
+  have hm : realResolventCubic.Monic := by
+    unfold realResolventCubic
+    monicity!
+  refine ⟨discrSqrt e.symm, ?_, ?_⟩
+  · rw [← realResolventCubic_discr]
+    exact hm.discrSqrt_sq e.symm
+  · rw [realResolventCubicQuadraticField_eq_discrField, discrField_eq_adjoin_simple
+      (hm.discrSqrt_sq e.symm)]
+
+/-- The alternating fixed field is a real quadratic number field. -/
+theorem realResolventCubicQuadraticField_isTotallyReal :
+    IsTotallyReal (s3QuadraticField realResolventCubicGaloisEquiv) := by
+  obtain ⟨d, hd, hF⟩ := realResolventCubicQuadraticField_eq_adjoin_sqrt229
+  rw [hF]
+  apply NumberField.isTotallyReal_of_sq_ratCast_of_nonneg
+    (x := AdjoinSimple.gen ℚ d) (r := 229)
+  · exact Subtype.ext hd
+  · rw [← IntermediateField.adjoin_eq_top_iff]
+    exact IntermediateField.adjoin_adjoinSimple_gen_eq_top d
+  · norm_num
+
+example (h : S3CubicHeckeGRH) :
+    ExtendedRiemannHypothesis RealResolventSplittingField ∧
+      ∀ a : Fin 3, ExtendedRiemannHypothesis (s3CubicField realResolventCubicGaloisEquiv a) :=
+  s3CubicHeckeGRH_iff_forall_extendedRiemannHypothesis_s3.mp h
+    RealResolventSplittingField realResolventCubicGaloisEquiv
+
+/-- The imaginary-resolvent cubic is irreducible modulo seven. -/
+theorem cubeTwo_factorDegrees_seven : (X ^ 3 - 2 : ℤ[X]).factorDegrees 7 = {3} := by
+  apply factorDegrees_eq_singleton_iff.mpr
+  have hmap : (X ^ 3 - 2 : ℤ[X]).map (Int.castRingHom (ZMod 7)) = X ^ 3 - 2 := by simp
+  rw [hmap]
+  have hdeg : (X ^ 3 - 2 : (ZMod 7)[X]).natDegree = 3 := by compute_degree!
+  refine ⟨Polynomial.irreducible_of_degree_le_three_of_not_isRoot ?_ ?_, hdeg⟩
+  · rw [hdeg]
+    decide
+  · intro x
+    rw [Polynomial.IsRoot.def]
+    simp only [eval_sub, eval_pow, eval_X, eval_ofNat]
+    exact (show ∀ y : ZMod 7, y ^ 3 - 2 ≠ 0 by decide) x
+
+/-- The real-resolvent cubic is irreducible modulo three. -/
+theorem realResolventCubic_factorDegrees_three :
+    (X ^ 3 - 4 * X - 1 : ℤ[X]).factorDegrees 3 = {3} := by
+  apply factorDegrees_eq_singleton_iff.mpr
+  have hmap : (X ^ 3 - 4 * X - 1 : ℤ[X]).map (Int.castRingHom (ZMod 3)) =
+      X ^ 3 - 4 * X - 1 := by simp
+  rw [hmap]
+  have hdeg : (X ^ 3 - 4 * X - 1 : (ZMod 3)[X]).natDegree = 3 := by compute_degree!
+  refine ⟨Polynomial.irreducible_of_degree_le_three_of_not_isRoot ?_ ?_, hdeg⟩
+  · rw [hdeg]
+    decide
+  · intro x
+    rw [Polynomial.IsRoot.def]
+    simp only [eval_sub, eval_pow, eval_X, eval_mul, eval_ofNat, eval_one]
+    exact (show ∀ y : ZMod 3, y ^ 3 - 4 * y - 1 ≠ 0 by decide) x
+
+#check @realResolventCubic_discr
+#check @realResolventCubic_irreducible
+#check @realResolventCubicGaloisEquiv
+#check @realResolventCubicQuadraticField_eq_adjoin_sqrt229
+#check @realResolventCubicQuadraticField_isTotallyReal
+#check @cubeTwo_factorDegrees_seven
+#check @realResolventCubic_factorDegrees_three
+
+#print axioms realResolventCubic_discr
+#print axioms realResolventCubic_irreducible
+#print axioms realResolventCubicGaloisEquiv
+#print axioms realResolventCubicQuadraticField_eq_adjoin_sqrt229
+#print axioms realResolventCubicQuadraticField_isTotallyReal
+#print axioms cubeTwo_factorDegrees_seven
+#print axioms realResolventCubic_factorDegrees_three
+
+end ERH
