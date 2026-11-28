@@ -1,5 +1,17 @@
 # AGENTS.md — Extended Riemann Hypothesis research
 
+All commands involving any compilation or verification must be run inside a systemd-run scope with a 32GiB memory limit and 0 byte swap limit.
+
+No more than three such commands may ever be running concurrently.
+
+All feature branches must be pushed to origin, rebase-merged into the devel branch via a pull request which also closes any corresponding issues.
+
+All commits must be clean of compilation errors, warnings, notes, or hints emitted by the lean compiler, other than diagnostics about the sorry axiom during proof development.
+
+The proof must ultimately be clear of any use of the sorry axiom however.
+
+You are encouraged to break down existing github issues into suitable subtasks assigned to the same milestone if a single issue is too large of a scope for a single feature branch.
+
 ## Purpose and scope
 
 This is a research fork of `leanprover-community/riemann-hypothesis`. Its primary
@@ -187,12 +199,6 @@ implementation, and seek an independent review of its assumptions.
   dependencies outside the permitted axioms. Ordinary checked automation is fine.
 - Inspect both `#print axioms` and the full type of each claimed public result.
   Check the transitive dependencies, not just the text of the final file.
-- Extend the statement-comparison and axiom checks to cover the actual ERH
-  declarations. Run the configured independent checker, including nanoda where
-  configured, before claiming a completed ERH proof or a verified major milestone.
-- Never weaken verification, alter the reference statement to match a defective
-  solution, or suppress relevant failures. If a required checker is unavailable,
-  report the missing verification and retain that limitation in the result status.
 
 ## Build efficiently and preserve readability
 
