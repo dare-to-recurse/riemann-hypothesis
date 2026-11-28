@@ -5,6 +5,8 @@ import ERH.Main
 import ERH.RayThetaCone
 import ERH.RayThetaDecay
 import ERH.Specification
+import ERH.SymmetricThreeCharacters
+import ERH.SymmetricThreeFields
 
 #print axioms ERH.dedekindERH_iff_dedekindZetaZerosOnLine
 #print axioms ERH.isDedekindZeta_dedekindZetaC
@@ -95,3 +97,19 @@ import ERH.Specification
 #print axioms ERH.integral_unitCone_weightedHeckeTheta_sub_eq_rayClassSum
 #print axioms ERH.exists_norm_weightedThetaNonzero_le
 #print axioms ERH.exists_norm_weightedThetaNonzero_inv_surfaceScale_le
+#print axioms ERH.s3_regular_character
+#print axioms ERH.s3_character_ind_a3
+#print axioms ERH.s3_point_action_character
+#print axioms ERH.a3_odd_conjugation_swap
+#print axioms ERH.card_a3_characters
+#print axioms ERH.exists_a3_nontrivial_character
+#print axioms ERH.finrank_s3
+#print axioms ERH.finrank_s3QuadraticField
+#print axioms ERH.finrank_s3CubicField
+#print axioms ERH.isGalois_s3QuadraticField
+#print axioms ERH.isGalois_over_s3QuadraticField
+#print axioms ERH.s3CubicField_not_isGalois
+#print axioms ERH.finrank_over_s3QuadraticField
+#print axioms ERH.coe_s3QuadraticGaloisEquiv_apply
+#print axioms ERH.isCyclic_over_s3QuadraticField
+#print axioms ERH.isAbelianGalois_over_s3QuadraticField

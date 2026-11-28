@@ -255,7 +255,23 @@ jobs:
             ERH.integral_unitCone_weightedHeckeTheta_sub \
             ERH.integral_unitCone_weightedHeckeTheta_sub_eq_rayClassSum \
             ERH.exists_norm_weightedThetaNonzero_le \
-            ERH.exists_norm_weightedThetaNonzero_inv_surfaceScale_le > expected-erh-axioms.log
+            ERH.exists_norm_weightedThetaNonzero_inv_surfaceScale_le \
+            ERH.s3_regular_character \
+            ERH.s3_character_ind_a3 \
+            ERH.s3_point_action_character \
+            ERH.a3_odd_conjugation_swap \
+            ERH.card_a3_characters \
+            ERH.exists_a3_nontrivial_character \
+            ERH.finrank_s3 \
+            ERH.finrank_s3QuadraticField \
+            ERH.finrank_s3CubicField \
+            ERH.isGalois_s3QuadraticField \
+            ERH.isGalois_over_s3QuadraticField \
+            ERH.s3CubicField_not_isGalois \
+            ERH.finrank_over_s3QuadraticField \
+            ERH.coe_s3QuadraticGaloisEquiv_apply \
+            ERH.isCyclic_over_s3QuadraticField \
+            ERH.isAbelianGalois_over_s3QuadraticField > expected-erh-axioms.log
           # Lean wraps the axiom list when the declaration name is long.
           if ! diff -u expected-erh-axioms.log <(sed -z 's/,\n */, /g' erh-axioms.log); then
             echo "::error::The ERH declarations must depend on exactly propext, Classical.choice and Quot.sound."
