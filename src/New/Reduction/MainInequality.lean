@@ -2,6 +2,7 @@ module
 
 import Mathlib.Data.Rat.Cast.OfScientific
 public import New.Reduction.PrimeSums
+import Lib.General.LinearAlgebra.CovolumeComparison
 import New.Determinant.Twist.LongForms
 import New.Reduction.ShortAndEnough
 
@@ -140,13 +141,15 @@ theorem star_inequality {P : Parameters} (D : Data P) :
         n * logNormBound + 2 * (D.targetDim * indexBudgetPerDim) :=
     integral_forms_long h_indep h_near_full_rank h_index_upper h_covolume_upper
   have h_loss_pos : 0 < sizeError := HasLogBound.pos D
-  have h_main_comparison :
-      n * (D.mainAmount + sizeError) ≤ D.targetDim * (D.mainAmount + sizeError) :=
-    mul_le_mul_of_nonneg_right hn_le (add_nonneg D.mainAmount_nonneg h_loss_pos.le)
   let totalErrorPerDim : ℝ := 4 * sizeError + 2 * indexBudgetPerDim
   have h_main_cancelled : n * (D.m * D.totalRemainder) ≤ D.targetDim * totalErrorPerDim := by
-    simp only [logNormBound, totalErrorPerDim] at h_volume_index_lower ⊢
-    linarith only [h_volume_index_lower, h_main_comparison]
+    have h := mul_remainder_le_of_covolume_index_comparison hn_le D.mainAmount_nonneg
+      (show (D.targetDim : ℝ) * (D.mainAmount - 3 * sizeError) ≤
+        n * (D.mainAmount - D.m * D.totalRemainder + sizeError) + 2 * (D.targetDim * indexBudgetPerDim)
+        from h_volume_index_lower)
+    have h_size := mul_le_mul_of_nonneg_right hn_le h_loss_pos.le
+    dsimp only [totalErrorPerDim]
+    linarith only [h, h_size]
   -- Divide by `n ≥ targetDim / 2 > 0`.
   have h_half_dimension : (D.targetDim : ℝ) ≤ n * 2 := by
     have h_share : 4 / D.b ^ 2 ≤ 2⁻¹ := D.le_of_hasLogBound
