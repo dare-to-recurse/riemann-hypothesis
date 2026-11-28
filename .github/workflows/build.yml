@@ -376,7 +376,14 @@ jobs:
             ERH.primitiveDirichletRieszRemainder_eq_zeroSide_of_ne_one \
             ERH.exists_norm_primitiveDirichletRieszRemainder_le \
             ERH.primitiveRayClassRieszRemainder_rat_eq_dirichlet \
-            ERH.exists_norm_primitiveRayClassRieszRemainder_rat_le >> expected-erh-axioms.log
+            ERH.exists_norm_primitiveRayClassRieszRemainder_rat_le \
+            ERH.primitiveArtinBundle \
+            ERH.primitiveArtinBundle_one \
+            ERH.primitiveArtinBundle_eq_one_iff \
+            ERH.eulerKroneckerConstant_eq_add_sum_primitiveArtin \
+            ERH.dedekindRieszRemainder_eq_sum_primitiveArtin \
+            ERH.dedekindRieszRemainder_eqOn_of_algEquiv \
+            ERH.exists_norm_dedekindRieszRemainder_le_of_isAbelianGalois >> expected-erh-axioms.log
           # Lean wraps the axiom list for declarations with long names.
           if ! diff -u expected-erh-axioms.log <(sed -z 's/\n \+/ /g' erh-axioms.log); then
             echo "::error::The ERH axioms must match the expected lists."

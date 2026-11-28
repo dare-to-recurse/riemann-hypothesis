@@ -1,3 +1,4 @@
+import ERH.AbelianRieszBound
 import ERH.DedekindPrimeCriterion
 import ERH.DirichletRieszBound
 import ERH.SymmetricThreePrimeSum
@@ -237,3 +238,11 @@ import ERH.Specification
 #print axioms ERH.exists_norm_primitiveDirichletRieszRemainder_le
 #print axioms ERH.primitiveRayClassRieszRemainder_rat_eq_dirichlet
 #print axioms ERH.exists_norm_primitiveRayClassRieszRemainder_rat_le
+
+#print axioms ERH.primitiveArtinBundle
+#print axioms ERH.primitiveArtinBundle_one
+#print axioms ERH.primitiveArtinBundle_eq_one_iff
+#print axioms ERH.eulerKroneckerConstant_eq_add_sum_primitiveArtin
+#print axioms ERH.dedekindRieszRemainder_eq_sum_primitiveArtin
+#print axioms ERH.dedekindRieszRemainder_eqOn_of_algEquiv
+#print axioms ERH.exists_norm_dedekindRieszRemainder_le_of_isAbelianGalois

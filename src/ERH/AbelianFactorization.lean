@@ -220,10 +220,13 @@ section ContinuedProduct
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L]
   [Algebra K L] [IsAbelianGalois K L]
 
+/-- The primitive ray class bundle attached to an Artin character at its conductor. -/
+abbrev primitiveArtinBundle (ψ : Gal(L/K) →* ℂˣ) : PrimitiveRayClassCharacter K :=
+  ⟨_, primitiveArtinRayCharacter ψ, primitiveRayCharacter_isPrimitive _ _⟩
+
 /-- The trivial Galois character gives the trivial primitive bundle of conductor one. -/
-private theorem primitiveArtinBundle_one :
-    (⟨_, primitiveArtinRayCharacter (1 : Gal(L/K) →* ℂˣ),
-      primitiveRayCharacter_isPrimitive _ _⟩ : PrimitiveRayClassCharacter K) = 1 := by
+@[simp] theorem primitiveArtinBundle_one :
+    primitiveArtinBundle (1 : Gal(L/K) →* ℂˣ) = 1 := by
   let χ := artinHeckeCharacter (1 : Gal(L/K) →* ℂˣ)
   have hχ : χ = 1 := by
     ext c : 1
@@ -244,13 +247,22 @@ private theorem primitiveArtinBundle_one :
     rw [HeckeCharacter.ofRayClassCharacter_induced, ofRayClassCharacter_primitiveRayCharacter, hη]
   exact hb.symm.trans PrimitiveRayClassCharacter.of_one
 
+/-- The primitive ray class bundle detects triviality of the Galois character. -/
+@[simp] theorem primitiveArtinBundle_eq_one_iff (ψ : Gal(L/K) →* ℂˣ) :
+    primitiveArtinBundle ψ = 1 ↔ ψ = 1 := by
+  refine ⟨fun h ↦ orderOf_eq_one_iff.mp ?_, fun h ↦ h ▸ primitiveArtinBundle_one⟩
+  have he := congrArg (fun b : PrimitiveRayClassCharacter K ↦ orderOf b.character) h
+  change orderOf (primitiveArtinRayCharacter ψ) = orderOf (1 : PrimitiveRayClassCharacter K).character
+    at he
+  simpa only [orderOf_primitiveArtinRayCharacter, PrimitiveRayClassCharacter.character_one,
+    orderOf_one] using he
+
 /-- The trivial primitive factor in the convergent Euler product is the base zeta series. -/
 theorem LSeries_primitiveArtin_one (s : ℂ) :
     LSeries (normCoeff K
       (primitiveArtinRayCharacter (1 : Gal(L/K) →* ℂˣ)).toUnitaryIdealWeight.toIdealArithmeticFunction)
         s = dedekindZeta K s := by
-  let b : PrimitiveRayClassCharacter K :=
-    ⟨_, primitiveArtinRayCharacter (1 : Gal(L/K) →* ℂˣ), primitiveRayCharacter_isPrimitive _ _⟩
+  let b := primitiveArtinBundle (1 : Gal(L/K) →* ℂˣ)
   change LSeries (normCoeff K b.character.toUnitaryIdealWeight.toIdealArithmeticFunction) s = _
   rw [show b = 1 from primitiveArtinBundle_one, PrimitiveRayClassCharacter.character_one,
     RayClassCharacter.toUnitaryIdealWeight_one, UnitaryIdealWeight.toIdealArithmeticFunction_one]
@@ -259,8 +271,7 @@ theorem LSeries_primitiveArtin_one (s : ℂ) :
 /-- The continued trivial primitive factor is the continued base zeta function. -/
 theorem heckeLFunctionC_primitiveArtin_one :
     heckeLFunctionC (primitiveArtinRayCharacter (1 : Gal(L/K) →* ℂˣ)) = dedekindZetaC K := by
-  let b : PrimitiveRayClassCharacter K :=
-    ⟨_, primitiveArtinRayCharacter (1 : Gal(L/K) →* ℂˣ), primitiveRayCharacter_isPrimitive _ _⟩
+  let b := primitiveArtinBundle (1 : Gal(L/K) →* ℂˣ)
   change heckeLFunctionC b.character = _
   rw [show b = 1 from primitiveArtinBundle_one, PrimitiveRayClassCharacter.character_one,
     heckeLFunctionC_one_modulus_one]
