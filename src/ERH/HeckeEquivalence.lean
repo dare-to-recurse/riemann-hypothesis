@@ -24,22 +24,11 @@ theorem heckeGRH_iff_strip_zeros {K : Type u} [Field K] [NumberField K] {𝔪 : 
     (η : RayClassCharacter 𝔪) :
     TauCeti.HeckeGRH η ↔
       ∀ s : ℂ, 0 < s.re → s.re < 1 → heckeLFunctionC η s = 0 → s.re = 1 / 2 := by
-  have h₂ : 1 < (2 : ℂ).re := by norm_num
-  have hne : heckeLFunctionC η 2 ≠ 0 := by
-    rw [heckeLFunctionC_eq_LSeries_of_hasHeckeContinuation η (hasHeckeContinuation η) h₂]
-    have h := summable_idealTerm_of_unitary_of_one_lt_re η.toUnitaryIdealWeight h₂
-    simp only [UnitaryIdealWeight.toIdealArithmeticFunction_eq_val,
-      RayClassCharacter.val_toUnitaryIdealWeight] at h ⊢
-    exact η.toMultiplicativeIdealWeight.LSeries_ne_zero_of_summable_idealTerm h
   have hnf := meromorphicNFOn_heckeLFunctionC η
-  have ho := (hnf (mem_univ (2 : ℂ))).meromorphicOrderAt_eq_zero_iff.mpr hne
-  have htop (s : ℂ) : meromorphicOrderAt (heckeLFunctionC η) s ≠ ⊤ :=
-    hnf.meromorphicOn.meromorphicOrderAt_ne_top_of_isPreconnected isPreconnected_univ
-      (mem_univ 2) (mem_univ s) (by rw [ho]; simp)
   have hz (s : ℂ) (h₀ : 0 < s.re) (h₁ : s.re < 1) :
       0 < MeromorphicOn.divisor (heckeLFunctionC η) univ s ↔ heckeLFunctionC η s = 0 := by
     rw [MeromorphicOn.divisor_apply hnf.meromorphicOn (mem_univ s),
-      ← WithTop.coe_lt_coe, WithTop.coe_untop₀_of_ne_top (htop s)]
+      ← WithTop.coe_lt_coe, WithTop.coe_untop₀_of_ne_top (meromorphicOrderAt_heckeLFunctionC_ne_top η s)]
     have hs : s ≠ 1 := by rintro rfl; simp at h₁
     exact (analyticAt_heckeLFunctionC η h₀ hs).meromorphicOrderAt_pos_iff_eq_zero
   rw [TauCeti.heckeGRH_def]
