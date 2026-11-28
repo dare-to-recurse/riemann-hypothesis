@@ -371,7 +371,12 @@ jobs:
             ERH.heckeLFunctionC_ne_zero_of_one_lt_re \
             ERH.meromorphicOrderAt_heckeLFunctionC_ne_top \
             ERH.ne_zero_of_twistedRieszRemainder_le \
-            ERH.heckeLFunctionC_ne_zero_of_twistedRieszRemainder_le >> expected-erh-axioms.log
+            ERH.heckeLFunctionC_ne_zero_of_twistedRieszRemainder_le \
+            ERH.primitiveDirichletRieszRemainder_one_eq_zeroSide \
+            ERH.primitiveDirichletRieszRemainder_eq_zeroSide_of_ne_one \
+            ERH.exists_norm_primitiveDirichletRieszRemainder_le \
+            ERH.primitiveRayClassRieszRemainder_rat_eq_dirichlet \
+            ERH.exists_norm_primitiveRayClassRieszRemainder_rat_le >> expected-erh-axioms.log
           # Lean wraps the axiom list for declarations with long names.
           if ! diff -u expected-erh-axioms.log <(sed -z 's/\n \+/ /g' erh-axioms.log); then
             echo "::error::The ERH axioms must match the expected lists."
