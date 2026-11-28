@@ -193,7 +193,20 @@ jobs:
             ERH.dedekindZetaZerosOnLine_of_cyclotomic_subfield \
             ERH.extendedRiemannHypothesis_of_cyclotomic_subfield \
             ERH.dedekindZetaZerosOnLine_of_isAbelianGalois \
-            ERH.extendedRiemannHypothesis_of_isAbelianGalois > expected-erh-axioms.log
+            ERH.extendedRiemannHypothesis_of_isAbelianGalois \
+            ERH.ofRayClassCharacter_primitiveRayCharacter \
+            ERH.primitiveRayCharacter_isPrimitive \
+            ERH.primitiveRayCharacter_weight_of_notMem_support \
+            ERH.primitiveRayCharacter_weight_eq_zero_iff \
+            ERH.primitiveRayCharacter_realPlace_iff \
+            ERH.deletedHeckeEulerFactor_ne_zero \
+            ERH.heckeGRH_induced_iff \
+            ERH.hasHeckeContinuation_iff_exists \
+            ERH.hasHeckeContinuation_induced_iff \
+            ERH.hasHeckeContinuation_modulus_one \
+            ERH.hasHeckeContinuation_rat \
+            ERH.finiteOrderHeckeGRH_iff_rayClassCharacter \
+            ERH.finiteOrderHeckeGRH_one_iff > expected-erh-axioms.log
           # Lean wraps the axiom list for declarations with long names.
           if ! diff -u expected-erh-axioms.log <(sed -z 's/\n \+/ /g' erh-axioms.log); then
             echo "::error::The ERH declarations must depend on exactly propext, Classical.choice and Quot.sound."

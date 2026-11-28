@@ -18,6 +18,10 @@ statement. Lean checks this and the nontrivial inflation of the modulo-four
 character to modulus twelve in
 [`ERHFiniteOrderHeckeChecks.lean`](ERHFiniteOrderHeckeChecks.lean).
 
+The three reference statements in [`ERHHeckeChallenge.lean`](../ERHHeckeChallenge.lean)
+import only the predicates and their dependencies. The milestone verifier uses
+[`comparator-erh-hecke.json`](../comparator-erh-hecke.json).
+
 ## Continuation needed for relative abelian factorization
 
 The pinned `Hecke.ModulusOne` proves continuation for all ordinary ideal class

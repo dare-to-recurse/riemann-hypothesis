@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ERHHeckeChallenge",
+  "solution_module": "ERH.FiniteOrderHecke",
+  "theorem_names": [
+    "ERH.heckeGRH_induced_iff",
+    "ERH.finiteOrderHeckeGRH_iff_rayClassCharacter",
+    "ERH.finiteOrderHeckeGRH_one_iff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

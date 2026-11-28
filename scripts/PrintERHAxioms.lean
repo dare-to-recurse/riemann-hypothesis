@@ -1,4 +1,5 @@
 import ERH.DedekindZeta
+import ERH.FiniteOrderHecke
 import ERH.Main
 import ERH.Specification
 
@@ -28,3 +29,16 @@ import ERH.Specification
 #print axioms ERH.extendedRiemannHypothesis_of_cyclotomic_subfield
 #print axioms ERH.dedekindZetaZerosOnLine_of_isAbelianGalois
 #print axioms ERH.extendedRiemannHypothesis_of_isAbelianGalois
+#print axioms ERH.ofRayClassCharacter_primitiveRayCharacter
+#print axioms ERH.primitiveRayCharacter_isPrimitive
+#print axioms ERH.primitiveRayCharacter_weight_of_notMem_support
+#print axioms ERH.primitiveRayCharacter_weight_eq_zero_iff
+#print axioms ERH.primitiveRayCharacter_realPlace_iff
+#print axioms ERH.deletedHeckeEulerFactor_ne_zero
+#print axioms ERH.heckeGRH_induced_iff
+#print axioms ERH.hasHeckeContinuation_iff_exists
+#print axioms ERH.hasHeckeContinuation_induced_iff
+#print axioms ERH.hasHeckeContinuation_modulus_one
+#print axioms ERH.hasHeckeContinuation_rat
+#print axioms ERH.finiteOrderHeckeGRH_iff_rayClassCharacter
+#print axioms ERH.finiteOrderHeckeGRH_one_iff

@@ -1,5 +1,6 @@
 module
 
+public import ERH.FiniteOrderHecke.Statements
 public import ERH.Specification
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.RealParity
 public import TauCeti.NumberTheory.NumberField.Global.HeckeCharacter.FiniteComponent
@@ -17,13 +18,9 @@ open scoped NumberField
 
 namespace ERH
 
-variable {K : Type*} [Field K] [NumberField K] {𝔪 𝔫 : Modulus K}
+universe u
 
-/-- The primitive representative of a finite-order idèle class character is taken at its
-minimal conductor, including the real places in its modulus. -/
-noncomputable def primitiveRayCharacter (χ : HeckeCharacter K) (hχ : χ.IsFiniteOrder) :
-    RayClassCharacter (χ.conductor hχ) :=
-  χ.rayClassCharacterAt (χ.conductor hχ) (χ.mem_range_ofRayClassCharacter_conductor hχ)
+variable {K : Type u} [Field K] [NumberField K] {𝔪 𝔫 : Modulus K}
 
 @[simp]
 theorem ofRayClassCharacter_primitiveRayCharacter (χ : HeckeCharacter K) (hχ : χ.IsFiniteOrder) :
@@ -89,12 +86,6 @@ theorem heckeGRH_induced_iff (η : RayClassCharacter 𝔪) (h : 𝔪 ∣ 𝔫) :
     MeromorphicOn.divisor_apply (meromorphicNFOn_heckeLFunctionC _).meromorphicOn (mem_univ s),
     η.meromorphicOrderAt_heckeLFunctionC_induced h ((mem_reProdIm.mp hs).1.1).ne']
 
-/-- The canonical continued function agrees with the defining series on its half-plane of
-absolute convergence. This condition excludes the zero fallback for a nonzero series. -/
-def HasHeckeContinuation (η : RayClassCharacter 𝔪) : Prop :=
-  EqOn (heckeLFunctionC η) (LSeries (normCoeff K η.toUnitaryIdealWeight.toIdealArithmeticFunction))
-    {s | 1 < s.re}
-
 /-- The canonical continuation agrees with the series exactly when a whole-plane meromorphic
 normal form extending the series exists. -/
 theorem hasHeckeContinuation_iff_exists (η : RayClassCharacter 𝔪) :
@@ -141,12 +132,6 @@ theorem hasHeckeContinuation_rat {𝔪 : Modulus ℚ} (η : RayClassCharacter �
   exact LSeries_congr (fun {_} hn ↦
     (PrimitiveDirichletCharacter.normCoeff_toPrimitiveRayClassCharacter ψ hn).symm) s
 
-/-- The strip predicate of a finite-order idèle class character asserts genuine continuation
-and the critical-line property at its minimal conductor. -/
-def FiniteOrderHeckeGRH (χ : HeckeCharacter K) (hχ : χ.IsFiniteOrder) : Prop :=
-  HasHeckeContinuation (primitiveRayCharacter χ hχ) ∧
-    TauCeti.HeckeGRH (primitiveRayCharacter χ hχ)
-
 /-- A presentation at any modulus gives the same continuation and strip predicates as the
 primitive idèle class character. This includes imprimitive presentations. -/
 theorem finiteOrderHeckeGRH_iff_rayClassCharacter (χ : HeckeCharacter K) (hχ : χ.IsFiniteOrder)
@@ -161,7 +146,7 @@ theorem finiteOrderHeckeGRH_iff_rayClassCharacter (χ : HeckeCharacter K) (hχ :
   exact (hasHeckeContinuation_induced_iff _ h).symm.and (heckeGRH_induced_iff _ h).symm
 
 /-- The trivial idèle class character has precisely the Dedekind zeta strip predicate. -/
-theorem finiteOrderHeckeGRH_one_iff (K : Type*) [Field K] [NumberField K]
+theorem finiteOrderHeckeGRH_one_iff (K : Type u) [Field K] [NumberField K]
     (h : (1 : HeckeCharacter K).IsFiniteOrder) :
     FiniteOrderHeckeGRH 1 h ↔ DedekindZetaZerosOnLine K :=
   (finiteOrderHeckeGRH_iff_rayClassCharacter 1 h
