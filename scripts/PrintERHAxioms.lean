@@ -1,3 +1,4 @@
+import ERH.HeckeEquivalence
 import ERH.AbelianFactorization
 import ERH.RayHeckeContinuation
 import ERH.RayThetaCone
@@ -140,3 +141,12 @@ import ERH.Specification
 #print axioms ERH.dedekindZetaC_eq_prod_primitiveArtin
 #print axioms ERH.dedekindZetaC_eq_zero_iff_exists_primitiveArtin_zero
 #print axioms ERH.dedekindZetaC_eq_prod_primitiveArtin_of_analyticAt
+
+#print axioms ERH.heckeGRH_iff_strip_zeros
+#print axioms ERH.finiteOrderHeckeGRH_of_forall_dedekindZetaZerosOnLine
+#print axioms ERH.dedekindZetaZerosOnLine_of_forall_finiteOrderHeckeGRH
+#print axioms ERH.forall_finiteOrderHeckeGRH_iff_forall_dedekindZetaZerosOnLine
+#print axioms ERH.forall_finiteOrderHeckeGRH_iff_forall_extendedRiemannHypothesis
+#print axioms ERH.extendedRiemannHypothesis_of_forall_dedekindZetaZerosOnLine
+#print axioms ERH.heckeGRH_of_forall_dedekindZetaZerosOnLine
+#print axioms ERH.heckeGRH_primitiveRayCharacter_of_forall_dedekindZetaZerosOnLine

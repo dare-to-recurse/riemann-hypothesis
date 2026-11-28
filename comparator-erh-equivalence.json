@@ -1,0 +1,16 @@
+{
+  "challenge_module": "ERHHeckeEquivalenceChallenge",
+  "solution_module": "ERH.HeckeEquivalence",
+  "theorem_names": [
+    "ERH.heckeGRH_iff_strip_zeros",
+    "ERH.forall_finiteOrderHeckeGRH_iff_forall_dedekindZetaZerosOnLine",
+    "ERH.forall_finiteOrderHeckeGRH_iff_forall_extendedRiemannHypothesis"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
