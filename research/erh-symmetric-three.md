@@ -40,28 +40,28 @@ required fixed-point count relation for S₃.
 
 ## Continued zeta products
 
-Let (E/mathbf Q) be the sextic extension, (F) its quadratic resolvent, and
-(C) a nonnormal cubic subfield. For either nontrivial character of
-(operatorname{Gal}(E/F)), let (psi) be its associated primitive ray
-character. An odd automorphism reindexes primes of (F) and transports inertia
+Let $E/\mathbf Q$ be the sextic extension, $F$ its quadratic resolvent, and
+$C$ a nonnormal cubic subfield. For either nontrivial character of
+$\operatorname{Gal}(E/F)$, let $\psi$ be its associated primitive ray
+character. An odd automorphism reindexes primes of $F$ and transports inertia
 and arithmetic Frobenius. It preserves the prime norms and identifies the two
 primitive Hecke Euler products, including their ramified factors.
 [Conjugation and the sextic product](../src/ERH/SymmetricThreeConjugation.lean)
 
-On (0<operatorname{Re}(s)<1), the same (L_F(psi)) occurs in both formulas.
+On $0<\operatorname{Re}(s)<1$, the same $L_F(\psi)$ occurs in both formulas.
 
-[
-zeta_E(s)=zeta_F(s)L_F(psi,s)^2,qquad
-zeta_C(s)=zeta_{mathbf Q}(s)L_F(psi,s).
-]
+$$
+\zeta_E(s)=\zeta_F(s)L_F(\psi,s)^2,\qquad
+\zeta_C(s)=\zeta_{\mathbf Q}(s)L_F(\psi,s).
+$$
 
 The fixed-field Euler factors first give
-(zeta_Ezeta_{mathbf Q}^{,2}=zeta_Fzeta_C^{,2}).
-The cubic identity cancels (zeta_F) on (operatorname{Re}(s)>1), where
+$\zeta_E\zeta_{\mathbf Q}^{\,2}=\zeta_F\zeta_C^{\,2}$.
+The cubic identity cancels $\zeta_F$ on $\operatorname{Re}(s)>1$, where
 its Euler product gives a nonzero germ at each point. Both candidate square
 roots tend to one along the positive real ray, which determines the sign by
 analytic uniqueness. Meromorphic uniqueness then gives the cubic identity
-throughout the critical strip, including points where (zeta_F) vanishes.
+throughout the critical strip, including points where $\zeta_F$ vanishes.
 [Cubic product](../src/ERH/SymmetricThreeCubicZeta.lean)
 
 ## Ramified factors for `X³ − 2`
@@ -69,14 +69,26 @@ throughout the critical strip, including points where (zeta_F) vanishes.
 Each field has one prime above each of the rational primes 2 and 3.
 The verified pairs are the ramification index and residue degree.
 
-| Rational prime | (E) | (F) | (C) |
+| Rational prime | $E$ | $F$ | $C$ |
 | --- | --- | --- | --- |
-| 2 | ((3,2)) | ((1,2)) | ((3,1)) |
-| 3 | ((6,1)) | ((2,1)) | ((3,1)) |
+| 2 | $(3,2)$ | $(1,2)$ | $(3,1)$ |
+| 3 | $(6,1)$ | $(2,1)$ | $(3,1)$ |
 
-At both places the relative inertia group for (E/F) has order three.
+At both places the relative inertia group for $E/F$ has order three.
 The nontrivial primitive Hecke character has weight zero at each of these
-primes of (F), so both Hecke Euler factors are one. The norm-four terms
-for (E) and (F) at 2 agree, and the norm-two term for (C) agrees with
-that of (mathbf Q). At 3 all three fields have a norm-three term.
+primes of $F$, so both Hecke Euler factors are one. The norm-four terms
+for $E$ and $F$ at 2 agree, and the norm-two term for $C$ agrees with
+that of $\mathbf Q$. At 3 all three fields have a norm-three term.
 [Worked Lean checks](ERHSymmetricThreeChecks.lean)
+
+## Conditional ERH equivalence
+
+`ERH.S3CubicHeckeGRH` asks for Hecke GRH for every nontrivial character
+arising from the cyclic cubic extension of a quadratic resolvent in an
+S₃ field. This includes real and imaginary quadratic resolvents. Each
+such factor satisfies Hecke GRH if and only if the associated sextic
+field satisfies ERH, and likewise for each of its cubic subfields.
+The forward implications use the established rational and quadratic
+cases. The converse transfers each zero of the Hecke factor to a
+zero of the corresponding Dedekind zeta function.
+[Restricted Hecke reduction](../src/ERH/SymmetricThreeReduction.lean)

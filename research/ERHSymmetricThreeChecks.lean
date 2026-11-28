@@ -1,6 +1,6 @@
 import ERH.SymmetricThreeCharacters
 import ERH.SymmetricThreeFields
-import ERH.SymmetricThreeCubicZeta
+import ERH.SymmetricThreeReduction
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Algebra.Polynomial.XPow.SubC
 import TauCeti.FieldTheory.GaloisGroups.Cubic
@@ -534,6 +534,12 @@ theorem cubeTwo_cubicHeckeWeight_two_or_three
     simpa only [htop, top_le_iff, MonoidHom.ker_eq_top_iff] using hψ
   obtain ⟨σ, hσ⟩ := NumberField.exists_isArithFrobAt F Q.asIdeal Q.ne_bot
   exact (primitiveRayCharacter_artin_weight ψ v Q hσ).trans (ite_eq_right hker)
+
+example (h : S3CubicHeckeGRH) :
+    ExtendedRiemannHypothesis CubeTwoSplittingField ∧
+      ∀ a : Fin 3, ExtendedRiemannHypothesis (s3CubicField cubeTwoGaloisEquiv a) :=
+  s3CubicHeckeGRH_iff_forall_extendedRiemannHypothesis_s3.mp h
+    CubeTwoSplittingField cubeTwoGaloisEquiv
 
 #check @s3_regular_character
 #check @s3_character_ind_a3
