@@ -8,7 +8,9 @@
     "LFunction_eq_zero_re",
     "LFunction_eq_zero_re_of_isPrimitive",
     "ERH.dedekindZetaZerosOnLine_rat",
-    "ERH.extendedRiemannHypothesis_rat"
+    "ERH.extendedRiemannHypothesis_rat",
+    "ERH.dedekindZetaZerosOnLine_of_isCyclotomicExtension",
+    "ERH.extendedRiemannHypothesis_of_isCyclotomicExtension"
   ],
   "definition_names": [],
   "permitted_axioms": [
