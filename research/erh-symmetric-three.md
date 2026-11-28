@@ -92,3 +92,114 @@ The forward implications use the established rational and quadratic
 cases. The converse transfers each zero of the Hecke factor to a
 zero of the corresponding Dedekind zeta function.
 [Restricted Hecke reduction](../src/ERH/SymmetricThreeReduction.lean)
+
+## Prime-ideal cancellation
+
+Fix $E$, its quadratic resolvent $F$, and a nontrivial cubic character.
+Write $w(\mathfrak p)$ for the associated primitive ray character's
+multiplicative ideal weight, which is zero at primes of its conductor.
+The sum for the negative logarithmic derivative is
+
+$$
+\Psi_\psi(x)=
+\sum_{\substack{m\geq 1,\;\mathfrak p\subset\mathcal O_F\text{ prime}\\
+(\mathrm N\mathfrak p)^m\leq x}}
+w(\mathfrak p)^m\log\mathrm N\mathfrak p.
+$$
+
+The coefficient at a rational prime power $p^j$ is
+$\sum_{\mathfrak p\mid p,\ f(\mathfrak p/p)\mid j}
+f(\mathfrak p/p)\log p\,w(\mathfrak p)^{j/f(\mathfrak p/p)}$.
+This is the norm-regrouped twisted von Mangoldt coefficient.
+For $p$ unramified in $E/\mathbf Q$, the degree-one and first-power
+contributions come from the following Frobenius classes.
+
+| Frobenius in $\operatorname{Gal}(E/\mathbf Q)$ | Primes of $F$ above $p$ | Coefficient divided by $\log p$ |
+| --- | --- | --- |
+| Identity | Two of norm $p$ | $1+1=2$ |
+| 3-cycle | Two of norm $p$ | $\omega+\omega^{-1}=-1$ |
+| Transposition | One of norm $p^2$ | $0$ |
+
+Here $\omega$ is a primitive cube root of unity. For a split rational
+prime, the two relative Frobenius elements are conjugate by an odd
+permutation and therefore inverse in the cubic Galois group.
+All terms with $f(\mathfrak p/p)m\geq 2$ come from $p\leq\sqrt{x}$.
+For each $\mathfrak p$ over $p$, summing the absolute values of its
+contributions over $m$ costs at most $\log x$, since $|w|\leq 1$.
+There are at most two primes of $F$ above each $p$, so these terms cost
+$O(\sqrt{x}\log x)$. For the finite set of rational primes ramified in $E$,
+the same argument gives $O_E(\log x)$ for their entire contribution.
+This allows nonzero weights at ramified rational places where the relative
+character is unramified.
+
+Writing $\vartheta_C(x)$ for the sum of $\log p$ over the unramified
+rational primes up to $x$ with Frobenius in $C$, this leaves the estimate
+
+$$
+\big|2\vartheta_{\{1\}}(x)-\vartheta_{\text{3-cycles}}(x)\big|
+  =O_{E,\epsilon}(x^{1/2+\epsilon})
+\qquad\text{for every }\epsilon>0.
+$$
+
+The error terms above fit this bound for any $\epsilon>0$.
+The pinned Chebotarev theorem
+`NumberField.Chebotarev.tendsto_frobeniusTheta` cancels the linear terms
+because $2(1/6)-(2/6)=0$, yielding $o(x)$ for the signed sum.
+
+Lean proves the implication from the corresponding bound on $\Psi_\psi$
+to Hecke GRH. Abel summation identifies $-L'/L$ on $\operatorname{Re}s>1$
+with $s\int_1^\infty\Psi_\psi(x)x^{-s-1}\,dx$. A bound at exponent $\beta$
+makes the integral holomorphic for $\operatorname{Re}s>\beta$.
+Equality of punctured meromorphic germs excludes any zero there since
+the logarithmic derivative would have a simple pole. A square-root
+bound with arbitrary positive exponent loss gives right-strip
+zero-freeness. The sextic product, quadratic ERH, and the completed
+Dedekind functional equation then reflect zeros across the strip.
+[Mellin criterion](../src/ERH/HeckePrimeSumCriterion.lean)
+[S₃ application](../src/ERH/SymmetricThreePrimeSum.lean)
+
+### Test of the inherited quadratic twist
+
+`exists_entireL_quadTwist_ne_zero` chooses one rational quadratic
+twist whose continued Dirichlet $L$-functions avoid a prescribed
+rectangle $\beta\leq\operatorname{Re}s$, $|\operatorname{Im}s|\leq H$
+for every character modulo a fixed $N$. Its hypotheses include
+$\beta>1/2$ and a fixed invertible residue class of twisting primes
+$d\equiv7\bmod 8$ coprime to $N$. The zero-removal step in the
+one-sided criterion uses that exact conclusion.
+[Twist selection](../src/Lib/Analytic/QuadraticTwist.lean)
+[One-sided Dirichlet criterion](../src/New/Reduction/Zeros/Criterion.lean)
+
+For the imaginary resolvent $\mathbf Q(\sqrt{-3})$, use $X^3-2$ at
+$p=7$. For the real resolvent $\mathbf Q(\sqrt{229})$, use
+$X^3-4X-1$ at $p=3$. Lean checks both singleton factor-degree
+multisets $\{3\}$ and the real resolvent's Galois group and signature.
+The primes avoid the polynomial discriminants $-108$ and $229$,
+respectively. The Frobenius cycle formula
+`TauCeti.NumberField.fullCycleType_galActionHom_restrict_eq_factorDegrees`
+then gives a 3-cycle at each place. In both cases the two primes
+of the resolvent have the same norm and carry different values
+$\omega$ and $\omega^{-1}$. Any weight pulled back through the
+rational norm is constant on that pair, so no Dirichlet character
+can supply this cubic weight through norm pullback.
+Multiplying by a quadratic norm twist coprime to $p$ multiplies both
+values by the same sign and preserves their inequality.
+[Worked Lean checks](ERHSymmetricThreePrimeChecks.lean)
+
+The unitary-weight positivity inequality
+`TauCeti.UnitaryIdealWeight.threeFourOne_re_neg_logDeriv_LSeries_nonneg`
+is available in both signatures. It bounds a combination of the
+trivial, cubic, and squared weights on the convergence half-plane.
+The signed degree-one sum above still requires a bound on its absolute
+value at exponent $1/2+\epsilon$. Applying the inherited one-sided
+argument over $F$ would also require a new family of Hecke twists with
+simultaneous zero avoidance in the specified rectangles.
+
+A separate direction is to study the signed Frobenius sum with Riesz
+smoothing, using the existing norm-regrouped von Mangoldt transform and
+the conjugation of inverse-paired Hecke Riesz Mellin expressions.
+For the once-smoothed sum $R_\psi(x)=x^{-1}\int_1^x\Psi_\psi(t)\,dt$,
+integration gives $-L'/L=s(s+1)\int_1^\infty R_\psi(x)x^{-s-1}\,dx$
+on $\operatorname{Re}s>1$. The next test is whether the signed combination
+admits $R_\psi(x)=O_{E,\epsilon}(x^{1/2+\epsilon})$. This would give the
+same zero exclusion directly from the smoothed integral.
