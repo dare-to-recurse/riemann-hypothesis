@@ -1,3 +1,4 @@
+import ERH.CyclicClassField
 import ERH.DedekindZeta
 import ERH.FiniteOrderHecke
 import ERH.Main
@@ -42,3 +43,16 @@ import ERH.Specification
 #print axioms ERH.hasHeckeContinuation_rat
 #print axioms ERH.finiteOrderHeckeGRH_iff_rayClassCharacter
 #print axioms ERH.finiteOrderHeckeGRH_one_iff
+#print axioms ERH.ker_ideleClassArtinMap_heckeClassField
+#print axioms ERH.heckeClassFieldCharacter_injective
+#print axioms ERH.isCyclic_heckeClassField
+#print axioms ERH.heckeClassFieldCharacter_ideleClassArtinMap
+#print axioms ERH.orderOf_heckeClassFieldCharacter
+#print axioms ERH.abelianConductor_heckeClassField
+#print axioms ERH.heckeClassField_isAdmissibleModulus
+#print axioms ERH.primitiveRayCharacter_eq_classFieldCharacter
+#print axioms ERH.heckeClassField_conductorExponent
+#print axioms ERH.heckeClassField_realParity_eq_one_iff
+#print axioms ERH.heckeClassField_finiteComponent
+#print axioms ERH.heckeClassField_finiteComponent_uniformizer
+#print axioms ERH.heckeClassField_infiniteComponent

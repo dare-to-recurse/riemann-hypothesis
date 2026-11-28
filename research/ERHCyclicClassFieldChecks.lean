@@ -66,35 +66,4 @@ example (c : IdeleClassGroup (𝓞 ℚ) ℚ) :
   rw [heckeClassFieldCharacter_ideleClassArtinMap, inflatedModFour,
     HeckeCharacter.ofRayClassCharacter_induced, HeckeCharacter.ofRayClassCharacter_apply]
 
-#check @heckeClassField
-#check @heckeClassFieldGaloisEquiv
-#check @heckeClassFieldCharacter
-#check @ker_ideleClassArtinMap_heckeClassField
-#check @heckeClassFieldCharacter_injective
-#check @isCyclic_heckeClassField
-#check @heckeClassFieldCharacter_ideleClassArtinMap
-#check @orderOf_heckeClassFieldCharacter
-#check @abelianConductor_heckeClassField
-#check @heckeClassField_isAdmissibleModulus
-#check @primitiveRayCharacter_eq_classFieldCharacter
-#check @heckeClassField_conductorExponent
-#check @heckeClassField_realParity_eq_one_iff
-#check @heckeClassField_finiteComponent
-#check @heckeClassField_finiteComponent_uniformizer
-#check @heckeClassField_infiniteComponent
-
-#print axioms ker_ideleClassArtinMap_heckeClassField
-#print axioms heckeClassFieldCharacter_injective
-#print axioms isCyclic_heckeClassField
-#print axioms heckeClassFieldCharacter_ideleClassArtinMap
-#print axioms orderOf_heckeClassFieldCharacter
-#print axioms abelianConductor_heckeClassField
-#print axioms heckeClassField_isAdmissibleModulus
-#print axioms primitiveRayCharacter_eq_classFieldCharacter
-#print axioms heckeClassField_conductorExponent
-#print axioms heckeClassField_realParity_eq_one_iff
-#print axioms heckeClassField_finiteComponent
-#print axioms heckeClassField_finiteComponent_uniformizer
-#print axioms heckeClassField_infiniteComponent
-
 end ERH

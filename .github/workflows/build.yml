@@ -206,7 +206,20 @@ jobs:
             ERH.hasHeckeContinuation_modulus_one \
             ERH.hasHeckeContinuation_rat \
             ERH.finiteOrderHeckeGRH_iff_rayClassCharacter \
-            ERH.finiteOrderHeckeGRH_one_iff > expected-erh-axioms.log
+            ERH.finiteOrderHeckeGRH_one_iff \
+            ERH.ker_ideleClassArtinMap_heckeClassField \
+            ERH.heckeClassFieldCharacter_injective \
+            ERH.isCyclic_heckeClassField \
+            ERH.heckeClassFieldCharacter_ideleClassArtinMap \
+            ERH.orderOf_heckeClassFieldCharacter \
+            ERH.abelianConductor_heckeClassField \
+            ERH.heckeClassField_isAdmissibleModulus \
+            ERH.primitiveRayCharacter_eq_classFieldCharacter \
+            ERH.heckeClassField_conductorExponent \
+            ERH.heckeClassField_realParity_eq_one_iff \
+            ERH.heckeClassField_finiteComponent \
+            ERH.heckeClassField_finiteComponent_uniformizer \
+            ERH.heckeClassField_infiniteComponent > expected-erh-axioms.log
           # Lean wraps the axiom list for declarations with long names.
           if ! diff -u expected-erh-axioms.log <(sed -z 's/\n \+/ /g' erh-axioms.log); then
             echo "::error::The ERH declarations must depend on exactly propext, Classical.choice and Quot.sound."
