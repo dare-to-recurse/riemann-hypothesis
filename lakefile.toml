@@ -63,6 +63,10 @@ srcDir = ".."
 name = "ERHArtinChallenge"
 srcDir = ".."
 
+[[lean_lib]]
+name = "ERHHeckeEquivalenceChallenge"
+srcDir = ".."
+
 # Added for the shared build cache. It is not part of the original project.
 [[lean_exe]]
 name = "cache"

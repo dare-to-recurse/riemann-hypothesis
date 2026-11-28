@@ -67,6 +67,18 @@ lean_limited bash -euc '
 '
 ```
 
+The universal equivalence and its pointwise Hecke normalization have an
+independent reference in the same format.
+[Reference](../ERHHeckeEquivalenceChallenge.lean) · [Configuration](../comparator-erh-equivalence.json)
+
+```sh
+lean_limited lake env lean research/ERHHeckeEquivalenceChecks.lean
+lean_limited bash -euc '
+  export PATH="$(lean --print-prefix)/bin:$PATH"
+  lake comparator --config comparator-erh-equivalence.json
+'
+```
+
 ## Negative control
 
 In a temporary directory, a candidate for `ERH.extendedRiemannHypothesis_rat`

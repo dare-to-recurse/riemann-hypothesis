@@ -296,7 +296,15 @@ jobs:
             ERH.heckeLFunctionC_primitiveArtin_one \
             ERH.dedekindZetaC_eq_prod_primitiveArtin \
             ERH.dedekindZetaC_eq_zero_iff_exists_primitiveArtin_zero \
-            ERH.dedekindZetaC_eq_prod_primitiveArtin_of_analyticAt > expected-erh-axioms.log
+            ERH.dedekindZetaC_eq_prod_primitiveArtin_of_analyticAt \
+            ERH.heckeGRH_iff_strip_zeros \
+            ERH.finiteOrderHeckeGRH_of_forall_dedekindZetaZerosOnLine \
+            ERH.dedekindZetaZerosOnLine_of_forall_finiteOrderHeckeGRH \
+            ERH.forall_finiteOrderHeckeGRH_iff_forall_dedekindZetaZerosOnLine \
+            ERH.forall_finiteOrderHeckeGRH_iff_forall_extendedRiemannHypothesis \
+            ERH.extendedRiemannHypothesis_of_forall_dedekindZetaZerosOnLine \
+            ERH.heckeGRH_of_forall_dedekindZetaZerosOnLine \
+            ERH.heckeGRH_primitiveRayCharacter_of_forall_dedekindZetaZerosOnLine > expected-erh-axioms.log
           # Lean wraps the axiom list for declarations with long names.
           if ! diff -u expected-erh-axioms.log <(sed -z 's/\n \+/ /g' erh-axioms.log); then
             echo "::error::The ERH declarations must depend on exactly propext, Classical.choice and Quot.sound."
