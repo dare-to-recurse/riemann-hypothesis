@@ -1,11 +1,27 @@
 import ERH.DedekindZeta
+import ERH.DedekindZeta.EulerProduct
 import ERH.Main
 import ERH.Specification
 
 #print axioms ERH.dedekindERH_iff_dedekindZetaZerosOnLine
+#print axioms ERH.isDedekindZeta_dedekindZetaC
+#print axioms ERH.extendedRiemannHypothesis_iff_dedekindZetaZerosOnLine
 #print axioms ERH.dedekindZetaC_eq_tsum_ideal
 #print axioms ERH.dedekindZetaC_eq_zero_iff_completed
 #print axioms ERH.dedekindZetaC_one_eq_zero
 #print axioms ERH.dedekindZeta_eq_of_algEquiv
 #print axioms ERH.dedekindZetaC_eq_of_algEquiv
+#print axioms ERH.dedekindZeta_hasProd_rationalPrime
+#print axioms ERH.dedekindZeta_hasProd_rationalPrime_away
+#print axioms ERH.dedekindZetaLevelCorrection_ne_zero
+#print axioms ERH.analyticAt_dedekindZetaLevelCorrection
+#print axioms ERH.dedekindZeta_mul_levelCorrection_eq_prod_LFunction_of_local
+#print axioms ERH.dedekindZetaC_mul_levelCorrection_eq_prod_LFunction_of_local
+#print axioms ERH.dedekindZetaC_mul_levelCorrection_eq_prod_cyclotomicSubfield
+#print axioms ERH.exists_analytic_factor_cyclotomicSubfield
 #print axioms ERH.dedekindZetaZerosOnLine_rat
+#print axioms ERH.dedekindZetaZerosOnLine_of_isCyclotomicExtension
+#print axioms ERH.dedekindZetaZerosOnLine_quadratic
+#print axioms ERH.dedekindZetaZerosOnLine_of_cyclotomic_subfield
+#print axioms ERH.dedekindZetaZerosOnLine_of_isAbelianGalois
+#print axioms ERH.extendedRiemannHypothesis_of_isAbelianGalois

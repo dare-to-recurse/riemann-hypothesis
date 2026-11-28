@@ -169,13 +169,29 @@ jobs:
           axioms='depends on axioms: [propext, Classical.choice, Quot.sound]'
           printf "'%s' $axioms\n" \
             ERH.dedekindERH_iff_dedekindZetaZerosOnLine \
+            ERH.isDedekindZeta_dedekindZetaC \
+            ERH.extendedRiemannHypothesis_iff_dedekindZetaZerosOnLine \
             ERH.dedekindZetaC_eq_tsum_ideal \
             ERH.dedekindZetaC_eq_zero_iff_completed \
             ERH.dedekindZetaC_one_eq_zero \
             ERH.dedekindZeta_eq_of_algEquiv \
             ERH.dedekindZetaC_eq_of_algEquiv \
-            ERH.dedekindZetaZerosOnLine_rat > expected-erh-axioms.log
-          if ! diff -u expected-erh-axioms.log erh-axioms.log; then
+            ERH.dedekindZeta_hasProd_rationalPrime \
+            ERH.dedekindZeta_hasProd_rationalPrime_away \
+            ERH.dedekindZetaLevelCorrection_ne_zero \
+            ERH.analyticAt_dedekindZetaLevelCorrection \
+            ERH.dedekindZeta_mul_levelCorrection_eq_prod_LFunction_of_local \
+            ERH.dedekindZetaC_mul_levelCorrection_eq_prod_LFunction_of_local \
+            ERH.dedekindZetaC_mul_levelCorrection_eq_prod_cyclotomicSubfield \
+            ERH.exists_analytic_factor_cyclotomicSubfield \
+            ERH.dedekindZetaZerosOnLine_rat \
+            ERH.dedekindZetaZerosOnLine_of_isCyclotomicExtension \
+            ERH.dedekindZetaZerosOnLine_quadratic \
+            ERH.dedekindZetaZerosOnLine_of_cyclotomic_subfield \
+            ERH.dedekindZetaZerosOnLine_of_isAbelianGalois \
+            ERH.extendedRiemannHypothesis_of_isAbelianGalois > expected-erh-axioms.log
+          # Lean wraps the axiom list when the declaration name is long.
+          if ! diff -u expected-erh-axioms.log <(sed -z 's/,\n */, /g' erh-axioms.log); then
             echo "::error::The ERH declarations must depend on exactly propext, Classical.choice and Quot.sound."
             exit 1
           fi

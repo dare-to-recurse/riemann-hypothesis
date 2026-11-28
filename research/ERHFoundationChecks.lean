@@ -13,6 +13,10 @@ example : TauCeti.DedekindERH ℚ → ERH.DedekindZetaZerosOnLine ℚ :=
 example : ERH.DedekindZetaZerosOnLine ℚ → TauCeti.DedekindERH ℚ :=
   (ERH.dedekindERH_iff_dedekindZetaZerosOnLine ℚ).mpr
 
+example : ERH.ExtendedRiemannHypothesis ℚ ↔ TauCeti.DedekindERH ℚ :=
+  (ERH.extendedRiemannHypothesis_iff_dedekindZetaZerosOnLine ℚ).trans
+    (ERH.dedekindERH_iff_dedekindZetaZerosOnLine ℚ).symm
+
 example {s : ℂ} (hs : s ≠ 1) :
     dedekindZetaC (⊥ : IntermediateField ℚ ℚ) s = riemannZeta s := by
   rw [ERH.dedekindZetaC_eq_of_algEquiv (IntermediateField.botEquiv ℚ ℚ),
