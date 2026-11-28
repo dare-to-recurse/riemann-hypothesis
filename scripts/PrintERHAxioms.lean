@@ -4,6 +4,7 @@ import ERH.HeckeEquivalence
 import ERH.Main
 import ERH.RayThetaCone
 import ERH.RayThetaDecay
+import ERH.RayThetaPoisson
 import ERH.Specification
 import ERH.SymmetricThreeCharacters
 import ERH.SymmetricThreeFactorization
@@ -96,8 +97,23 @@ import ERH.SymmetricThreeFields
 #print axioms ERH.summable_setIntegral_norm_weightedThetaSummand
 #print axioms ERH.integral_unitCone_weightedHeckeTheta_sub
 #print axioms ERH.integral_unitCone_weightedHeckeTheta_sub_eq_rayClassSum
+#print axioms ERH.weightedThetaNonzero_def
 #print axioms ERH.exists_norm_weightedThetaNonzero_le
 #print axioms ERH.exists_norm_weightedThetaNonzero_inv_surfaceScale_le
+#print axioms ERH.ideal_quotient_mk_surjective_of_isCoprime
+#print axioms ERH.idealResidueProductEquiv
+#print axioms ERH.idealResidueLatticeEquiv
+#print axioms ERH.idealResidueLatticeEquiv_spec
+#print axioms ERH.tsum_ideal_eq_sum_residue_tsum_congruenceLattice
+#print axioms ERH.residueThetaDualCoefficient
+#print axioms ERH.norm_residueThetaDualCoefficient_le
+#print axioms ERH.summable_residue_mul_harmonic_mul_archGaussian
+#print axioms ERH.tsum_ideal_residue_mul_harmonic_mul_archGaussian_poisson
+#print axioms ERH.heckeTheta_eq_tsum_residue_mul_harmonic_mul_archGaussian
+#print axioms ERH.heckeTheta_eq_residuePoisson
+#print axioms ERH.weighted_heckeTheta_eq_residuePoisson
+#print axioms ERH.residueThetaDualCoefficient_zero
+#print axioms ERH.exists_norm_weighted_heckeTheta_sub_zeroMode_surfaceScale_le
 #print axioms ERH.s3_regular_character
 #print axioms ERH.s3_character_ind_a3
 #print axioms ERH.s3_point_action_character

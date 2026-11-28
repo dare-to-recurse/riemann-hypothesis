@@ -103,5 +103,10 @@ For continuation, apply the shifted harmonic Poisson identity in
 degree or the checked zero residue-character mean can remove the zero
 Fourier mode. [`ERH.RayThetaDecay`](../src/ERH/RayThetaDecay.lean) proves a
 uniform small-radius bound for the remaining dual terms with bounded
-coefficients. The next step is to prove the exact Poisson expansion over
-the finite coset set and apply the bound to the centered Mellin kernel.
+coefficients. [`ERH.RayThetaPoisson`](../src/ERH/RayThetaPoisson.lean) proves
+the exact Poisson expansion over the finite coset set and identifies the zero
+Fourier coefficient with the residue mean. After subtracting the normalized
+zero mode, the weighted kernel on the section of the norm-one surface has
+uniform bound `C u⁻¹ᐟ² exp(−c u⁻¹ᐟᵈ)`, where `d = [K : ℚ]` and
+`u` is the archimedean norm. The next step is to integrate this bound and
+the large-radius bound in the two parts of the split Mellin transform.

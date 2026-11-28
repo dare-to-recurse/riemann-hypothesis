@@ -20,6 +20,12 @@ def weightedThetaNonzero (χ : Grossencharacter K 𝔪)
   (χ.archWeight y : ℂ) * ∑' z : {z : L // z ≠ 0},
     a z.val * χ.harmonicFactor (z.val : mixedSpace K) * archGaussian y (z.val : mixedSpace K)
 
+theorem weightedThetaNonzero_def (χ : Grossencharacter K 𝔪)
+    (L : Submodule ℤ (mixedSpace K)) (a : L → ℂ) (y : realSpace K) :
+    weightedThetaNonzero χ L a y = (χ.archWeight y : ℂ) * ∑' z : {z : L // z ≠ 0},
+      a z.val * χ.harmonicFactor (z.val : mixedSpace K) * archGaussian y (z.val : mixedSpace K) := by
+  rw [weightedThetaNonzero]
+
 /-- For bounded coefficients, the weighted theta series without its zero term is bounded by
 the ordinary centered theta series at half the parameter. -/
 theorem exists_norm_weightedThetaNonzero_le (χ : Grossencharacter K 𝔪)
