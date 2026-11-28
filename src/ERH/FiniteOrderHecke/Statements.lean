@@ -26,6 +26,12 @@ def HasHeckeContinuation (η : RayClassCharacter 𝔪) : Prop :=
     (LSeries (TauCeti.normCoeff K η.toUnitaryIdealWeight.toIdealArithmeticFunction))
     {s | 1 < s.re}
 
+/-- Primitive finite-order characters have a genuine continuation that is analytic in the
+open critical strip. -/
+def HasPrimitiveHeckeContinuation (K : Type*) [Field K] [NumberField K] : Prop :=
+  ∀ {𝔪 : Modulus K} (η : RayClassCharacter 𝔪), η.IsPrimitive →
+    HasHeckeContinuation η ∧ AnalyticOnNhd ℂ (heckeLFunctionC η) {s | 0 < s.re ∧ s.re < 1}
+
 /-- A finite-order idèle class character has a genuine continuation and satisfies Tau Ceti's
 critical-line predicate at its minimal conductor. -/
 def FiniteOrderHeckeGRH (χ : HeckeCharacter K) (hχ : χ.IsFiniteOrder) : Prop :=

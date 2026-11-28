@@ -248,7 +248,39 @@ jobs:
             ERH.heckeTheta_eq_residuePoisson \
             ERH.weighted_heckeTheta_eq_residuePoisson \
             ERH.residueThetaDualCoefficient_zero \
-            ERH.exists_norm_weighted_heckeTheta_sub_zeroMode_surfaceScale_le > expected-erh-axioms.log
+            ERH.exists_norm_weighted_heckeTheta_sub_zeroMode_surfaceScale_le \
+            ERH.heckeLFunctionC_eq_LSeries_of_hasHeckeContinuation \
+            ERH.analyticAt_heckeLFunctionC_rat \
+            ERH.HasPrimitiveHeckeContinuation.hasHeckeContinuation \
+            ERH.HasPrimitiveHeckeContinuation.analyticAt \
+            ERH.hasPrimitiveHeckeContinuation_rat \
+            ERH.differentiable_twoEndpointMellin_integrals \
+            ERH.meromorphic_twoEndpointMellin \
+            ERH.analyticAt_twoEndpointMellin \
+            ERH.hasMellin_twoEndpointMellin \
+            ERH.isBigO_rpow_of_isBigO_inv_exp \
+            ERH.weightedSurfaceKernel_eq_integral \
+            ERH.continuousOn_weightedSurfaceKernel \
+            ERH.isBigO_weightedSurfaceKernel_sub_const_atTop \
+            ERH.isBigO_weightedSurfaceKernel_sub_zeroMode_atZero \
+            ERH.hasMellin_weightedSurfaceKernel_sub_const \
+            ERH.meromorphic_rayThetaConeContinuation \
+            ERH.analyticAt_rayThetaConeContinuation \
+            ERH.rayThetaConeContinuation_eq_integral \
+            ERH.exists_integralIdeal_representative_primeTo \
+            ERH.rayInverseClassRepresentative_class \
+            ERH.rayIdealWeight_ne_zero \
+            ERH.meromorphic_rayThetaClassNormalizer \
+            ERH.primitiveRayHeckeClassContinuation_eq_tsum \
+            ERH.meromorphic_primitiveRayHeckeContinuation \
+            ERH.analyticAt_primitiveRayHeckeContinuation \
+            ERH.primitiveRayHeckeContinuation_eq_LSeries \
+            ERH.hasHeckeContinuation_of_isPrimitive \
+            ERH.analyticAt_heckeLFunctionC_of_isPrimitive \
+            ERH.hasPrimitiveHeckeContinuation \
+            ERH.analyticAt_heckeLFunctionC_of_primitive \
+            ERH.hasHeckeContinuation \
+            ERH.analyticAt_heckeLFunctionC > expected-erh-axioms.log
           # Lean wraps the axiom list for declarations with long names.
           if ! diff -u expected-erh-axioms.log <(sed -z 's/\n \+/ /g' erh-axioms.log); then
             echo "::error::The ERH declarations must depend on exactly propext, Classical.choice and Quot.sound."
