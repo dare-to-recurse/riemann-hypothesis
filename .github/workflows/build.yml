@@ -161,6 +161,25 @@ jobs:
             exit 1
           fi
 
+      - name: Check the axioms of the ERH declarations
+        if: steps.queue.outputs.tested != 'true'
+        run: |
+          set -o pipefail
+          lake env lean scripts/PrintERHAxioms.lean 2>&1 | tee erh-axioms.log
+          axioms='depends on axioms: [propext, Classical.choice, Quot.sound]'
+          printf "'%s' $axioms\n" \
+            ERH.dedekindERH_iff_dedekindZetaZerosOnLine \
+            ERH.dedekindZetaC_eq_tsum_ideal \
+            ERH.dedekindZetaC_eq_zero_iff_completed \
+            ERH.dedekindZetaC_one_eq_zero \
+            ERH.dedekindZeta_eq_of_algEquiv \
+            ERH.dedekindZetaC_eq_of_algEquiv \
+            ERH.dedekindZetaZerosOnLine_rat > expected-erh-axioms.log
+          if ! diff -u expected-erh-axioms.log erh-axioms.log; then
+            echo "::error::The ERH declarations must depend on exactly propext, Classical.choice and Quot.sound."
+            exit 1
+          fi
+
       - name: Stage the new cache outputs
         if: env.STAGE == 'true' && steps.queue.outputs.tested != 'true'
         run: python3 -I scripts/ci-cache-stage.py "$RUNNER_TEMP/outputs.jsonl" "$RUNNER_TEMP/cache-stage"
