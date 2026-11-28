@@ -53,3 +53,20 @@ throughout `0 < s.re < 1`. Both assertions require an analytic argument
 beyond the pinned change-of-modulus and normal-form results. The next step is
 to extend the partial-zeta theta argument to ray conditions and real signs,
 or import a compatible proof of continuation and strip holomorphy.
+
+## Weighted primitive ray theta kernels
+
+The harmonic factor accounts for the real signs in the ray weight.
+`ERH.integral_unitCone_weightedHeckeTheta_sub_eq_rayClassSum` unfolds the
+centered, weighted cone integral into a Dirichlet sum over one ordinary
+ideal class on `Re(s) > 1`. Its prefactor includes the gamma factors, the
+weight and norm of the integral representative, and the torsion order.
+[Unfolding proof](../src/ERH/RayThetaCone.lean)
+
+A representative prime to the finite modulus surjects onto its residue
+ring. `ERH.weighted_heckeTheta_eq_residuePoisson` applies shifted harmonic
+Poisson summation to each residue coset. The coefficient at zero is the
+residue mean. After subtracting the zero mode, the weighted kernel has
+uniform small-radius bound `C u⁻¹ᐟ² exp(−c u⁻¹ᐟᵈ)` on the norm-one
+section, where `u` is the archimedean norm and `d = [K : ℚ]`.
+[Poisson expansion and decay](../src/ERH/RayThetaPoisson.lean)
