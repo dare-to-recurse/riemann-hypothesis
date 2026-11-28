@@ -51,6 +51,10 @@ srcDir = ".."
 name = "ERH"
 globs = ["ERH.+"]
 
+[[lean_lib]]
+name = "ERHChallenge"
+srcDir = ".."
+
 # Added for the shared build cache. It is not part of the original project.
 [[lean_exe]]
 name = "cache"
