@@ -1,3 +1,5 @@
+import ERH.SymmetricThreeCharacters
+import ERH.SymmetricThreeFields
 import ERH.HeckeEquivalence
 import ERH.AbelianFactorization
 import ERH.RayHeckeContinuation
@@ -150,3 +152,20 @@ import ERH.Specification
 #print axioms ERH.extendedRiemannHypothesis_of_forall_dedekindZetaZerosOnLine
 #print axioms ERH.heckeGRH_of_forall_dedekindZetaZerosOnLine
 #print axioms ERH.heckeGRH_primitiveRayCharacter_of_forall_dedekindZetaZerosOnLine
+
+#print axioms ERH.s3_regular_character
+#print axioms ERH.s3_character_ind_a3
+#print axioms ERH.s3_point_action_character
+#print axioms ERH.a3_odd_conjugation_swap
+#print axioms ERH.card_a3_characters
+#print axioms ERH.exists_a3_nontrivial_character
+#print axioms ERH.finrank_s3
+#print axioms ERH.finrank_s3QuadraticField
+#print axioms ERH.finrank_s3CubicField
+#print axioms ERH.isGalois_s3QuadraticField
+#print axioms ERH.isGalois_over_s3QuadraticField
+#print axioms ERH.s3CubicField_not_isGalois
+#print axioms ERH.finrank_over_s3QuadraticField
+#print axioms ERH.coe_s3QuadraticGaloisEquiv_apply
+#print axioms ERH.isCyclic_over_s3QuadraticField
+#print axioms ERH.isAbelianGalois_over_s3QuadraticField
