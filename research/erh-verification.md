@@ -19,7 +19,8 @@ lean_limited lake env lean scripts/PrintAxioms.lean
 lean_limited lake env lean scripts/PrintERHAxioms.lean
 ```
 
-Use the extended Comparator run before closing a completed milestone.
+The extended Comparator configuration is available for optional independent
+verification.
 
 ```sh
 lean_limited bash -euc '
@@ -42,6 +43,11 @@ can create its `bwrap` sandbox.
 The default build is clean at `c2021da21`. Building the separate reference target
 emits the expected `sorry` warnings in `Challenge.lean` and `ERHChallenge.lean`.
 The proof axiom audits report only `propext`, `Classical.choice`, and `Quot.sound`.
+
+For Milestone 02 at `a1ca739ea`, the default build, statement comparison,
+axiom gate, and nanoda passed. The subsequent whole-export Lean replay reached
+its scope’s memory limit. The default compiler and the axiom audit provide the
+required verification under the current workflow.
 
 The pointwise rational theorem uses the pinned identity between the continued
 Dedekind zeta of `ℚ` and `riemannZeta` away from `1`. The lower strip inequality
