@@ -1,4 +1,4 @@
-import ERH.SymmetricThreeReduction
+import ERH.SymmetricThreePrimeSum
 import ERH.FixedFieldEulerProduct
 import ERH.SymmetricThreeCosets
 import ERH.SymmetricThreeCharacters
@@ -214,3 +214,7 @@ import ERH.Specification
 #print axioms ERH.S3CubicHeckeGRH
 #print axioms ERH.s3CubicHeckeGRH_iff_forall_dedekindZetaZerosOnLine_s3
 #print axioms ERH.s3CubicHeckeGRH_iff_forall_extendedRiemannHypothesis_s3
+
+#print axioms ERH.heckeLFunctionC_ne_zero_of_vonMangoldtSum_isBigO
+#print axioms ERH.heckeGRH_s3_of_rightStrip_ne_zero
+#print axioms ERH.heckeGRH_s3_of_vonMangoldtSum_isBigO
