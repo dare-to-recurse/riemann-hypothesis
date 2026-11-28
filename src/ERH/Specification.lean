@@ -1,0 +1,39 @@
+module
+
+public import ERH.Statements
+public import TauCeti.NumberTheory.LFunctions.Zeros.RiemannHypotheses
+import TauCeti.Analysis.Meromorphic.Order
+import TauCeti.NumberTheory.LFunctions.DedekindZeta.Completed
+
+/-! # Equivalence of the divisor and pointwise ERH statements -/
+
+public section
+
+open Complex Set TauCeti.LFunctions
+
+namespace ERH
+
+/-- Away from the pole, the continued zeta is analytic and has finite order. Finiteness ensures
+that taking the integer-valued divisor preserves the order of the analytic germ. -/
+private theorem divisor_pos_iff_dedekindZetaC_eq_zero (K : Type*) [Field K] [NumberField K]
+    {s : ℂ} (hs : s ≠ 1) :
+    0 < MeromorphicOn.divisor (dedekindZetaC K) univ s ↔ dedekindZetaC K s = 0 := by
+  rw [MeromorphicOn.divisor_apply (meromorphic_dedekindZetaC K).meromorphicOn (mem_univ s),
+    ← WithTop.coe_lt_coe, WithTop.coe_untop₀_of_ne_top (meromorphicOrderAt_dedekindZetaC_ne_top K s)]
+  exact (analyticAt_dedekindZetaC K hs).meromorphicOrderAt_pos_iff_eq_zero
+
+/-- Tau Ceti's divisor formulation of ERH agrees with the pointwise statement for every number
+field. The simple pole at `1` ensures that the continuation has no zero germ. -/
+theorem dedekindERH_iff_dedekindZetaZerosOnLine (K : Type*) [Field K] [NumberField K] :
+    TauCeti.DedekindERH K ↔ DedekindZetaZerosOnLine K := by
+  rw [TauCeti.dedekindERH_def]
+  constructor
+  · intro h s h0 h1 hz
+    have hs : s ≠ 1 := by rintro rfl; simp at h1
+    exact h s ⟨⟨h0, h1⟩, mem_univ _⟩ ((divisor_pos_iff_dedekindZetaC_eq_zero K hs).2 hz)
+  · intro h s hs hd
+    obtain ⟨⟨h0, h1⟩, _⟩ := hs
+    have hs : s ≠ 1 := by rintro rfl; simp at h1
+    exact h s h0 h1 ((divisor_pos_iff_dedekindZetaC_eq_zero K hs).1 hd)
+
+end ERH
