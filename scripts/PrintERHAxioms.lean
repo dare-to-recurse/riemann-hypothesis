@@ -1,6 +1,9 @@
 import ERH.DedekindZeta
 import ERH.DedekindZeta.EulerProduct
+import ERH.HeckeEquivalence
 import ERH.Main
+import ERH.RayThetaCone
+import ERH.RayThetaDecay
 import ERH.Specification
 
 #print axioms ERH.dedekindERH_iff_dedekindZetaZerosOnLine
@@ -25,3 +28,70 @@ import ERH.Specification
 #print axioms ERH.dedekindZetaZerosOnLine_of_cyclotomic_subfield
 #print axioms ERH.dedekindZetaZerosOnLine_of_isAbelianGalois
 #print axioms ERH.extendedRiemannHypothesis_of_isAbelianGalois
+
+#print axioms ERH.ofRayClassCharacter_primitiveRayCharacter
+#print axioms ERH.primitiveRayCharacter_isPrimitive
+#print axioms ERH.primitiveRayCharacter_weight_of_notMem_support
+#print axioms ERH.primitiveRayCharacter_weight_eq_zero_iff
+#print axioms ERH.primitiveRayCharacter_realPlace_iff
+#print axioms ERH.deletedHeckeEulerFactor_ne_zero
+#print axioms ERH.heckeGRH_induced_iff
+#print axioms ERH.hasHeckeContinuation_iff_exists
+#print axioms ERH.hasHeckeContinuation_induced_iff
+#print axioms ERH.hasHeckeContinuation_modulus_one
+#print axioms ERH.hasHeckeContinuation_rat
+#print axioms ERH.finiteOrderHeckeGRH_iff_rayClassCharacter
+#print axioms ERH.finiteOrderHeckeGRH_one_iff
+#print axioms ERH.ker_ideleClassArtinMap_heckeClassField
+#print axioms ERH.heckeClassFieldCharacter_injective
+#print axioms ERH.isCyclic_heckeClassField
+#print axioms ERH.heckeClassFieldCharacter_ideleClassArtinMap
+#print axioms ERH.orderOf_heckeClassFieldCharacter
+#print axioms ERH.abelianConductor_heckeClassField
+#print axioms ERH.heckeClassField_isAdmissibleModulus
+#print axioms ERH.primitiveRayCharacter_eq_classFieldCharacter
+#print axioms ERH.heckeClassField_conductorExponent
+#print axioms ERH.heckeClassField_realParity_eq_one_iff
+#print axioms ERH.heckeClassField_finiteComponent
+#print axioms ERH.heckeClassField_finiteComponent_uniformizer
+#print axioms ERH.heckeClassField_infiniteComponent
+#print axioms ERH.artinHeckeCharacter_apply
+#print axioms ERH.artinHeckeCharacter_isFiniteOrder
+#print axioms ERH.ker_artinHeckeCharacter
+#print axioms ERH.artinHeckeCharacter_conductor
+#print axioms ERH.primitiveRayCharacter_artin_weight
+#print axioms ERH.orderOf_frobenius_inertiaQuotient
+#print axioms ERH.abelian_localEulerFactor
+#print axioms ERH.abelian_localEulerFactor_full
+#print axioms ERH.dedekindZeta_hasProd_relative
+#print axioms ERH.prod_eulerFactor_primitiveArtin
+#print axioms ERH.dedekindZeta_eq_prod_primitiveArtinSeries
+#print axioms ERH.LSeries_primitiveArtin_one
+#print axioms ERH.heckeLFunctionC_primitiveArtin_one
+#print axioms ERH.dedekindZetaC_eq_prod_primitiveArtin
+#print axioms ERH.dedekindZetaC_eq_zero_iff_exists_primitiveArtin_zero
+#print axioms ERH.finiteOrderHeckeGRH_of_forall_dedekindZetaZerosOnLine
+#print axioms ERH.dedekindZetaZerosOnLine_of_forall_finiteOrderHeckeGRH
+#print axioms ERH.forall_finiteOrderHeckeGRH_iff_forall_dedekindZetaZerosOnLine
+#print axioms ERH.extendedRiemannHypothesis_of_forall_dedekindZetaZerosOnLine
+#print axioms ERH.heckeGRH_of_forall_dedekindZetaZerosOnLine
+#print axioms ERH.heckeGRH_primitiveRayCharacter_of_forall_dedekindZetaZerosOnLine
+#print axioms ERH.heckeLFunctionC_eq_LSeries_of_hasHeckeContinuation
+#print axioms ERH.analyticAt_heckeLFunctionC_rat
+#print axioms ERH.HasPrimitiveHeckeContinuation.hasHeckeContinuation
+#print axioms ERH.HasPrimitiveHeckeContinuation.analyticAt
+#print axioms ERH.hasPrimitiveHeckeContinuation_rat
+#print axioms ERH.rayClass_finiteCharacterField_mul_harmonicFactor
+#print axioms ERH.rayClass_primitive_finiteCharacterField_mul_harmonicFactor
+#print axioms ERH.rayClass_integral_weighted_thetaSummand
+#print axioms ERH.rayClass_integral_weighted_thetaSummand_of_span_eq_mul
+#print axioms ERH.weightedThetaSummand_unit_mul
+#print axioms ERH.integrable_weightedThetaSummand
+#print axioms ERH.tsum_unit_setIntegral_weightedThetaSummand
+#print axioms ERH.rayClass_tsum_unit_setIntegral_weightedThetaSummand
+#print axioms ERH.tsum_rayClass_residueCharacter_eq_zero
+#print axioms ERH.summable_setIntegral_norm_weightedThetaSummand
+#print axioms ERH.integral_unitCone_weightedHeckeTheta_sub
+#print axioms ERH.integral_unitCone_weightedHeckeTheta_sub_eq_rayClassSum
+#print axioms ERH.exists_norm_weightedThetaNonzero_le
+#print axioms ERH.exists_norm_weightedThetaNonzero_inv_surfaceScale_le

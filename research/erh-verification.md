@@ -52,6 +52,25 @@ lake env lean research/ERHCyclotomicSubfieldChecks.lean
 lake env lean research/ERHAbelianChecks.lean
 ```
 
+A separate [Comparator configuration](../comparator-erh-hecke.json) checks
+the relative abelian product on the half-plane of absolute convergence,
+its conditional continuation and zero transfer, and the conditional
+finite-order Hecke equivalence. The reference is
+[`ERHHeckeChallenge.lean`](../ERHHeckeChallenge.lean).
+
+On `2c43011b3`, the Lake build and 74-declaration axiom audit passed.
+Comparator matched all four statements and passed the axiom gate. Nanoda
+accepted the export. Lean's default-kernel replay was still running at
+the integration checkpoint.
+
+```sh
+PATH="$(lean --print-prefix)/bin:$PATH" lake comparator --config comparator-erh-hecke.json
+lake env lean research/ERHFiniteOrderHeckeChecks.lean
+lake env lean research/ERHCyclicClassFieldChecks.lean
+lake env lean research/ERHAbelianFactorizationChecks.lean
+lake env lean research/ERHHeckeEquivalenceChecks.lean
+```
+
 ## Negative control
 
 In a temporary directory, a candidate with the same explicit theorem type
