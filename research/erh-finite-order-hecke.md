@@ -49,10 +49,9 @@ the partial functions it studies.
 
 For an arbitrary number field and primitive ray class character, the needed
 assertion is `HasHeckeContinuation η` and `AnalyticAt ℂ (heckeLFunctionC η) s`
-throughout `0 < s.re < 1`. Both assertions require an analytic argument
-beyond the pinned change-of-modulus and normal-form results. The next step is
-to extend the partial-zeta theta argument to ray conditions and real signs,
-or import a compatible proof of continuation and strip holomorphy.
+throughout `0 < s.re < 1`. The weighted theta argument handles the ray
+conditions and real signs, and the split Mellin transform proves both
+assertions. [Meromorphic continuation](#meromorphic-continuation)
 
 ## Weighted primitive ray theta kernels
 
