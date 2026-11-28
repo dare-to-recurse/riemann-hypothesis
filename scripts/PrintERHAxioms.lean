@@ -14,3 +14,5 @@ import ERH.Specification
 #print axioms ERH.extendedRiemannHypothesis_rat
 #print axioms ERH.dedekindZetaZerosOnLine_of_isCyclotomicExtension
 #print axioms ERH.extendedRiemannHypothesis_of_isCyclotomicExtension
+#print axioms ERH.dedekindZetaZerosOnLine_quadratic
+#print axioms ERH.extendedRiemannHypothesis_quadratic

@@ -179,7 +179,9 @@ jobs:
             ERH.dedekindZetaZerosOnLine_rat \
             ERH.extendedRiemannHypothesis_rat \
             ERH.dedekindZetaZerosOnLine_of_isCyclotomicExtension \
-            ERH.extendedRiemannHypothesis_of_isCyclotomicExtension > expected-erh-axioms.log
+            ERH.extendedRiemannHypothesis_of_isCyclotomicExtension \
+            ERH.dedekindZetaZerosOnLine_quadratic \
+            ERH.extendedRiemannHypothesis_quadratic > expected-erh-axioms.log
           if ! diff -u expected-erh-axioms.log erh-axioms.log; then
             echo "::error::The ERH declarations must depend on exactly propext, Classical.choice and Quot.sound."
             exit 1
