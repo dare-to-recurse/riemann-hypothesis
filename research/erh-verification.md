@@ -5,14 +5,28 @@ Formal Conjectures specification, the continuation comparisons, and the
 rational-field controls `ERH.extendedRiemannHypothesis_rat` and
 `ERH.dedekindZetaZerosOnLine_rat`.
 
-From the repository root, use the pinned toolchain and the cache setup in
-[`CACHE.md`](../CACHE.md):
+Run local Lean commands from the repository root in a systemd user unit with
+at most 64 GB of RAM and no swap. Use the pinned toolchain and the documented
+[cache setup](../CACHE.md).
 
 ```sh
-lake build
-lake env lean scripts/PrintAxioms.lean
-lake env lean scripts/PrintERHAxioms.lean
-PATH="$(lean --print-prefix)/bin:$PATH" lake comparator --config comparator-erh.json
+lean_limited() {
+  systemd-run --user --wait --pipe --collect --quiet --working-directory="$PWD" \
+    -p MemoryMax=64000000000 -p MemorySwapMax=0 --setenv="PATH=$PATH" "$@"
+}
+
+lean_limited lake build
+lean_limited lake env lean scripts/PrintAxioms.lean
+lean_limited lake env lean scripts/PrintERHAxioms.lean
+```
+
+Use the extended Comparator run before closing a completed milestone.
+
+```sh
+lean_limited bash -euc '
+  export PATH="$(lean --print-prefix)/bin:$PATH"
+  lake comparator --config comparator-erh.json
+'
 ```
 
 The comparator configuration builds [`ERHChallenge.lean`](../ERHChallenge.lean)
@@ -24,6 +38,10 @@ The new configuration requests statement comparison, an axiom check, Lean
 kernel replay, and nanoda replay for the solution export. It uses the pinned
 toolchain's bundled `nanoda_bin` and requires an environment where Comparator
 can create its `bwrap` sandbox.
+
+The default build is clean at `c2021da21`. Building the separate reference target
+emits the expected `sorry` warnings in `Challenge.lean` and `ERHChallenge.lean`.
+The proof axiom audits report only `propext`, `Classical.choice`, and `Quot.sound`.
 
 The pointwise rational theorem uses the pinned identity between the continued
 Dedekind zeta of `ℚ` and `riemannZeta` away from `1`. The lower strip inequality
