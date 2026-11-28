@@ -189,7 +189,59 @@ jobs:
             ERH.dedekindZetaZerosOnLine_quadratic \
             ERH.dedekindZetaZerosOnLine_of_cyclotomic_subfield \
             ERH.dedekindZetaZerosOnLine_of_isAbelianGalois \
-            ERH.extendedRiemannHypothesis_of_isAbelianGalois > expected-erh-axioms.log
+            ERH.extendedRiemannHypothesis_of_isAbelianGalois \
+            ERH.ofRayClassCharacter_primitiveRayCharacter \
+            ERH.primitiveRayCharacter_isPrimitive \
+            ERH.primitiveRayCharacter_weight_of_notMem_support \
+            ERH.primitiveRayCharacter_weight_eq_zero_iff \
+            ERH.primitiveRayCharacter_realPlace_iff \
+            ERH.deletedHeckeEulerFactor_ne_zero \
+            ERH.heckeGRH_induced_iff \
+            ERH.hasHeckeContinuation_iff_exists \
+            ERH.hasHeckeContinuation_induced_iff \
+            ERH.hasHeckeContinuation_modulus_one \
+            ERH.hasHeckeContinuation_rat \
+            ERH.finiteOrderHeckeGRH_iff_rayClassCharacter \
+            ERH.finiteOrderHeckeGRH_one_iff \
+            ERH.ker_ideleClassArtinMap_heckeClassField \
+            ERH.heckeClassFieldCharacter_injective \
+            ERH.isCyclic_heckeClassField \
+            ERH.heckeClassFieldCharacter_ideleClassArtinMap \
+            ERH.orderOf_heckeClassFieldCharacter \
+            ERH.abelianConductor_heckeClassField \
+            ERH.heckeClassField_isAdmissibleModulus \
+            ERH.primitiveRayCharacter_eq_classFieldCharacter \
+            ERH.heckeClassField_conductorExponent \
+            ERH.heckeClassField_realParity_eq_one_iff \
+            ERH.heckeClassField_finiteComponent \
+            ERH.heckeClassField_finiteComponent_uniformizer \
+            ERH.heckeClassField_infiniteComponent \
+            ERH.artinHeckeCharacter_apply \
+            ERH.artinHeckeCharacter_isFiniteOrder \
+            ERH.ker_artinHeckeCharacter \
+            ERH.artinHeckeCharacter_conductor \
+            ERH.primitiveRayCharacter_artin_weight \
+            ERH.orderOf_frobenius_inertiaQuotient \
+            ERH.abelian_localEulerFactor \
+            ERH.abelian_localEulerFactor_full \
+            ERH.dedekindZeta_hasProd_relative \
+            ERH.prod_eulerFactor_primitiveArtin \
+            ERH.dedekindZeta_eq_prod_primitiveArtinSeries \
+            ERH.LSeries_primitiveArtin_one \
+            ERH.heckeLFunctionC_primitiveArtin_one \
+            ERH.dedekindZetaC_eq_prod_primitiveArtin \
+            ERH.dedekindZetaC_eq_zero_iff_exists_primitiveArtin_zero \
+            ERH.finiteOrderHeckeGRH_of_forall_dedekindZetaZerosOnLine \
+            ERH.dedekindZetaZerosOnLine_of_forall_finiteOrderHeckeGRH \
+            ERH.forall_finiteOrderHeckeGRH_iff_forall_dedekindZetaZerosOnLine \
+            ERH.extendedRiemannHypothesis_of_forall_dedekindZetaZerosOnLine \
+            ERH.heckeGRH_of_forall_dedekindZetaZerosOnLine \
+            ERH.heckeGRH_primitiveRayCharacter_of_forall_dedekindZetaZerosOnLine \
+            ERH.heckeLFunctionC_eq_LSeries_of_hasHeckeContinuation \
+            ERH.analyticAt_heckeLFunctionC_rat \
+            ERH.HasPrimitiveHeckeContinuation.hasHeckeContinuation \
+            ERH.HasPrimitiveHeckeContinuation.analyticAt \
+            ERH.hasPrimitiveHeckeContinuation_rat > expected-erh-axioms.log
           # Lean wraps the axiom list when the declaration name is long.
           if ! diff -u expected-erh-axioms.log <(sed -z 's/,\n */, /g' erh-axioms.log); then
             echo "::error::The ERH declarations must depend on exactly propext, Classical.choice and Quot.sound."

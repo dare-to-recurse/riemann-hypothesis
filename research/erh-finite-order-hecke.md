@@ -51,6 +51,22 @@ follow from the Dirichlet comparison. Lean checks the factorization and
 both zero transfers on the real cyclic cubic subfield of ℚ(ζ₇) in
 [`ERHAbelianFactorizationChecks.lean`](ERHAbelianFactorizationChecks.lean).
 
+## Relation to universal ERH
+
+[`ERH.HeckeEquivalence`](../src/ERH/HeckeEquivalence.lean) proves the
+equivalence in issue #13 under `ERH.HasPrimitiveHeckeContinuation` for every
+base field. In the forward direction from Dedekind ERH, the cyclic class
+field of the input character supplies the zeta function and the primitive
+factor. In the reverse direction, the conductor-one character gives
+pointwise ERH directly, without an analytic hypothesis. The zeta transport
+lemma then gives the Formal Conjectures formulation for fields in every
+universe. The equivalence also yields the strip predicate for a ray
+presentation at a larger modulus.
+
+Issue #36 depends on the universal Dedekind theorem in #35 and the
+continuation and strip holomorphy below. The checked implications provide
+the application once those inputs are proved.
+
 ## Continuation needed for relative abelian factorization
 
 The pinned `Hecke.ModulusOne` proves continuation for all ordinary ideal class
