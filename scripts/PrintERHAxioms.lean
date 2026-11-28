@@ -1,3 +1,5 @@
+import ERH.FixedFieldEulerProduct
+import ERH.SymmetricThreeCosets
 import ERH.SymmetricThreeCharacters
 import ERH.SymmetricThreeFields
 import ERH.HeckeEquivalence
@@ -169,3 +171,21 @@ import ERH.Specification
 #print axioms ERH.coe_s3QuadraticGaloisEquiv_apply
 #print axioms ERH.isCyclic_over_s3QuadraticField
 #print axioms ERH.isAbelianGalois_over_s3QuadraticField
+
+#print axioms ERH.stabilizer_normalSubgroupOrbit_mk
+#print axioms ERH.card_orbit_normalSubgroupOrbit_mk
+#print axioms ERH.orbit_zpowers_normalSubgroupOrbit_mk
+#print axioms ERH.orbit_zpowers_quotient_mk_eq
+#print axioms ERH.orbitQuotientEquivZpowersNormalSubgroupOrbit_mk
+#print axioms ERH.card_inertia_orbit_fixedField_coset
+#print axioms ERH.card_decomposition_orbit_fixedField_coset
+#print axioms ERH.residue_degree_fixedField_coset
+#print axioms ERH.card_frobenius_orbit_fixedField_coset
+#print axioms ERH.fullCycleType_toPerm_inertiaOrbits_eq_map_inertiaDeg
+#print axioms ERH.inertiaCycleFactor_eq_of_fixedBy_eq
+#print axioms ERH.inertiaCycleFactor_sum
+#print axioms ERH.inertiaCycleFactor_mul_sq_eq_of_fixedBy_add_twice_eq
+#print axioms ERH.relativeFixedFieldEulerFactor_def
+#print axioms ERH.relativeFixedFieldEulerFactor_eq_inv_inertiaCycleFactor
+#print axioms ERH.relativeFixedFieldEulerFactor_mul_sq_eq_of_fixedBy_add_twice_eq
+#print axioms ERH.s3_fixedBy_coset_relation

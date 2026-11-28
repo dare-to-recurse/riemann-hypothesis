@@ -22,3 +22,18 @@ roots of `X³ − 2` and identifies the fixed fields using that labeling.
 The cubic field adjoins the chosen root. The quadratic field adjoins a
 square root of the polynomial discriminant `−108`, and scaling it by
 `1/6` identifies the field with ℚ(√−3).
+
+## Fixed-field Euler factors
+
+For a base prime, decomposition orbits on the Galois coset space index the
+primes of the fixed field. Frobenius acts on the inertia orbits, with a
+cycle of length equal to the corresponding residue degree. The reversed
+characteristic polynomial of this permutation gives the local Euler
+denominator. Passing to inertia invariants preserves the additive
+permutation-character identity, so the resulting Euler products include
+the ramified primes.
+[Fixed-field Euler factors](../src/ERH/FixedFieldEulerProduct.lean)
+
+The regular, alternating-subgroup and point-stabilizer actions give the
+required fixed-point count relation for S₃.
+[Permutation character relation](../src/ERH/SymmetricThreeCosets.lean)
