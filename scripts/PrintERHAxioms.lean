@@ -1,4 +1,4 @@
-import ERH.SymmetricThreeConjugation
+import ERH.SymmetricThreeCubicZeta
 import ERH.FixedFieldEulerProduct
 import ERH.SymmetricThreeCosets
 import ERH.SymmetricThreeCharacters
@@ -203,3 +203,8 @@ import ERH.Specification
 #print axioms ERH.isArithFrobAt_map_of_compatible_equiv
 #print axioms ERH.heckeLFunctionC_s3_inv
 #print axioms ERH.dedekindZetaC_s3_eq_mul_cubicFactor_sq
+#print axioms ERH.orderOf_primitiveArtinRayCharacter
+#print axioms ERH.orderOf_s3ArtinRayCharacter
+#print axioms ERH.dedekindZeta_s3_relation
+#print axioms ERH.dedekindZetaC_s3_relation
+#print axioms ERH.dedekindZetaC_s3CubicField_eq_mul_cubicFactor

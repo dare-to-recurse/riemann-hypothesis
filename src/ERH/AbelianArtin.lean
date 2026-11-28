@@ -70,6 +70,36 @@ theorem artinHeckeCharacter_conductor (ψ : Gal(L/K) →* ℂˣ) :
 abbrev primitiveArtinRayCharacter (ψ : Gal(L/K) →* ℂˣ) :=
   primitiveRayCharacter (artinHeckeCharacter ψ) (artinHeckeCharacter_isFiniteOrder ψ)
 
+/-- Passing to the primitive ray class presentation preserves the order of an Artin
+character, by surjectivity of the idèle Artin map and the ray class quotient. -/
+theorem orderOf_primitiveArtinRayCharacter (ψ : Gal(L/K) →* ℂˣ) :
+    orderOf (primitiveArtinRayCharacter ψ) = orderOf ψ := by
+  let χ := artinHeckeCharacter ψ
+  have hχ := artinHeckeCharacter_isFiniteOrder ψ
+  let η := primitiveArtinRayCharacter ψ
+  have hvalue (c : IdeleClassGroup (𝓞 K) K) :
+      η (rayClassQuotient (χ.conductor hχ) c) = ψ (ideleClassArtinMap K L c) := by
+    have h := DFunLike.congr_fun (ofRayClassCharacter_primitiveRayCharacter χ hχ) c
+    rw [HeckeCharacter.ofRayClassCharacter_apply] at h
+    exact h.trans (artinHeckeCharacter_apply ψ c)
+  have hpow (n : ℕ) : η ^ n = 1 ↔ ψ ^ n = 1 := by
+    constructor
+    · intro h
+      apply DFunLike.ext
+      intro g
+      obtain ⟨c, rfl⟩ := ideleClassArtinMap_surjective (K := K) (L := L) g
+      simpa only [MonoidHom.pow_apply, MonoidHom.one_apply, hvalue] using
+        DFunLike.congr_fun h (rayClassQuotient (χ.conductor hχ) c)
+    · intro h
+      apply DFunLike.ext
+      intro a
+      obtain ⟨c, rfl⟩ := rayClassQuotient_surjective (χ.conductor hχ) a
+      simpa only [MonoidHom.pow_apply, MonoidHom.one_apply, hvalue] using
+        DFunLike.congr_fun h (ideleClassArtinMap K L c)
+  apply Nat.dvd_antisymm
+  · exact orderOf_dvd_of_pow_eq_one ((hpow _).mpr (pow_orderOf_eq_one ψ))
+  · exact orderOf_dvd_of_pow_eq_one ((hpow _).mp (pow_orderOf_eq_one η))
+
 open IntermediateField Classical in
 /-- At a finite prime of an abelian extension, the primitive Artin weight is zero if the
 character is nontrivial on inertia and its arithmetic Frobenius value otherwise. -/

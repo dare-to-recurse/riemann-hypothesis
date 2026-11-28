@@ -350,7 +350,12 @@ jobs:
           printf "'%s' $axioms\n" \
             ERH.isArithFrobAt_map_of_compatible_equiv \
             ERH.heckeLFunctionC_s3_inv \
-            ERH.dedekindZetaC_s3_eq_mul_cubicFactor_sq >> expected-erh-axioms.log
+            ERH.dedekindZetaC_s3_eq_mul_cubicFactor_sq \
+            ERH.orderOf_primitiveArtinRayCharacter \
+            ERH.orderOf_s3ArtinRayCharacter \
+            ERH.dedekindZeta_s3_relation \
+            ERH.dedekindZetaC_s3_relation \
+            ERH.dedekindZetaC_s3CubicField_eq_mul_cubicFactor >> expected-erh-axioms.log
           # Lean wraps the axiom list for declarations with long names.
           if ! diff -u expected-erh-axioms.log <(sed -z 's/\n \+/ /g' erh-axioms.log); then
             echo "::error::The ERH axioms must match the expected lists."
