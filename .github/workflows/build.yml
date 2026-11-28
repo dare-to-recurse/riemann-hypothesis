@@ -320,7 +320,24 @@ jobs:
             ERH.finrank_over_s3QuadraticField \
             ERH.coe_s3QuadraticGaloisEquiv_apply \
             ERH.isCyclic_over_s3QuadraticField \
-            ERH.isAbelianGalois_over_s3QuadraticField > expected-erh-axioms.log
+            ERH.isAbelianGalois_over_s3QuadraticField \
+            ERH.stabilizer_normalSubgroupOrbit_mk \
+            ERH.card_orbit_normalSubgroupOrbit_mk \
+            ERH.orbit_zpowers_normalSubgroupOrbit_mk \
+            ERH.orbit_zpowers_quotient_mk_eq \
+            ERH.orbitQuotientEquivZpowersNormalSubgroupOrbit_mk \
+            ERH.card_inertia_orbit_fixedField_coset \
+            ERH.card_decomposition_orbit_fixedField_coset \
+            ERH.residue_degree_fixedField_coset \
+            ERH.card_frobenius_orbit_fixedField_coset \
+            ERH.fullCycleType_toPerm_inertiaOrbits_eq_map_inertiaDeg \
+            ERH.inertiaCycleFactor_eq_of_fixedBy_eq \
+            ERH.inertiaCycleFactor_sum \
+            ERH.inertiaCycleFactor_mul_sq_eq_of_fixedBy_add_twice_eq \
+            ERH.relativeFixedFieldEulerFactor_def \
+            ERH.relativeFixedFieldEulerFactor_eq_inv_inertiaCycleFactor \
+            ERH.relativeFixedFieldEulerFactor_mul_sq_eq_of_fixedBy_add_twice_eq \
+            ERH.s3_fixedBy_coset_relation > expected-erh-axioms.log
           # Lean wraps the axiom list for declarations with long names.
           if ! diff -u expected-erh-axioms.log <(sed -z 's/\n \+/ /g' erh-axioms.log); then
             echo "::error::The ERH declarations must depend on exactly propext, Classical.choice and Quot.sound."
