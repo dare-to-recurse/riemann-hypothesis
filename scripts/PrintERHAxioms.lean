@@ -1,4 +1,5 @@
 import ERH.DedekindPrimeCriterion
+import ERH.DirichletRieszBound
 import ERH.SymmetricThreePrimeSum
 import ERH.TwistedRieszCriterion
 import ERH.FixedFieldEulerProduct
@@ -230,3 +231,9 @@ import ERH.Specification
 #print axioms ERH.meromorphicOrderAt_heckeLFunctionC_ne_top
 #print axioms ERH.ne_zero_of_twistedRieszRemainder_le
 #print axioms ERH.heckeLFunctionC_ne_zero_of_twistedRieszRemainder_le
+
+#print axioms ERH.primitiveDirichletRieszRemainder_one_eq_zeroSide
+#print axioms ERH.primitiveDirichletRieszRemainder_eq_zeroSide_of_ne_one
+#print axioms ERH.exists_norm_primitiveDirichletRieszRemainder_le
+#print axioms ERH.primitiveRayClassRieszRemainder_rat_eq_dirichlet
+#print axioms ERH.exists_norm_primitiveRayClassRieszRemainder_rat_le
