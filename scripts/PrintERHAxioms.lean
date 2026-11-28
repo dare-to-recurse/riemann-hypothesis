@@ -1,4 +1,4 @@
-import ERH.SymmetricThreeCubicZeta
+import ERH.SymmetricThreeReduction
 import ERH.FixedFieldEulerProduct
 import ERH.SymmetricThreeCosets
 import ERH.SymmetricThreeCharacters
@@ -208,3 +208,9 @@ import ERH.Specification
 #print axioms ERH.dedekindZeta_s3_relation
 #print axioms ERH.dedekindZetaC_s3_relation
 #print axioms ERH.dedekindZetaC_s3CubicField_eq_mul_cubicFactor
+
+#print axioms ERH.dedekindZetaZerosOnLine_s3_iff_heckeGRH
+#print axioms ERH.dedekindZetaZerosOnLine_s3CubicField_iff_heckeGRH
+#print axioms ERH.S3CubicHeckeGRH
+#print axioms ERH.s3CubicHeckeGRH_iff_forall_dedekindZetaZerosOnLine_s3
+#print axioms ERH.s3CubicHeckeGRH_iff_forall_extendedRiemannHypothesis_s3
