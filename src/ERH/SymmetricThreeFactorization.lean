@@ -83,6 +83,13 @@ abbrev s3ArtinRayCharacter (e : Gal(E/ℚ) ≃* Equiv.Perm (Fin 3))
   let _ := isAbelianGalois_over_s3QuadraticField e
   primitiveArtinRayCharacter ψ
 
+/-- The primitive ray character inducing the nontrivial cubic factor has order three. -/
+theorem orderOf_s3ArtinRayCharacter (e : Gal(E/ℚ) ≃* Equiv.Perm (Fin 3))
+    {ψ : Gal(E/(s3QuadraticField e)) →* ℂˣ} (hψ : ψ ≠ 1) :
+    orderOf (s3ArtinRayCharacter e ψ) = 3 := by
+  have := isAbelianGalois_over_s3QuadraticField e
+  exact (orderOf_primitiveArtinRayCharacter ψ).trans (orderOf_s3_character e hψ)
+
 /-- The sextic zeta function is the product of the quadratic zeta and the two nontrivial
 primitive Hecke factors at points of holomorphy. -/
 theorem dedekindZetaC_s3_eq_mul_cubicFactors_of_analyticAt
