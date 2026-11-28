@@ -4,7 +4,7 @@ platformIndependent = true
 
 name = "GRH"
 srcDir = "src"
-defaultTargets = ["Lib", "New", "Main"]
+defaultTargets = ["Lib", "New", "Main", "ERH"]
 moreLeanArgs = ["--tstack=400000"]
 
 [leanOptions]
@@ -46,6 +46,10 @@ roots = ["Statements", "Main"]
 [[lean_lib]]
 name = "Challenge"
 srcDir = ".."
+
+[[lean_lib]]
+name = "ERH"
+globs = ["ERH.+"]
 
 # Added for the shared build cache. It is not part of the original project.
 [[lean_exe]]
