@@ -2,8 +2,8 @@ module
 
 public import ERH.HeckePrimeSumCriterion
 public import ERH.SymmetricThreeReduction
-import ERH.DedekindZeta
 import ERH.Quadratic
+import ERH.Specification
 
 /-! # A prime-sum criterion for the primitive cubic Hecke factors of S₃ fields -/
 
@@ -26,22 +26,12 @@ theorem heckeGRH_s3_of_rightStrip_ne_zero
       heckeLFunctionC (s3ArtinRayCharacter e ψ) s ≠ 0) :
     TauCeti.HeckeGRH (s3ArtinRayCharacter e ψ) := by
   apply (dedekindZetaZerosOnLine_s3_iff_heckeGRH e hψ).mp
-  have hE (s : ℂ) (h₀ : 1 / 2 < s.re) (h₁ : s.re < 1) : dedekindZetaC E s ≠ 0 := by
-    have hpos : 0 < s.re := by linarith
-    rw [dedekindZetaC_s3_eq_mul_cubicFactor_sq e hψ hpos h₁]
-    refine mul_ne_zero (fun hz ↦ h₀.ne' ?_) (pow_ne_zero _ (hL s h₀ h₁))
-    exact dedekindZetaZerosOnLine_quadratic _ (finrank_s3QuadraticField e) s hpos h₁ hz
-  intro s h₀ h₁ hs
-  rcases lt_trichotomy s.re (1 / 2) with hlt | heq | hgt
-  · have hreflect₀ : 1 / 2 < (1 - s).re := by simp only [Complex.sub_re, Complex.one_re]; linarith
-    have hreflect₁ : (1 - s).re < 1 := by simp only [Complex.sub_re, Complex.one_re]; linarith
-    have hpos : 0 < (1 - s).re := by linarith
-    refine (hE (1 - s) hreflect₀ hreflect₁ ?_).elim
-    apply (dedekindZetaC_eq_zero_iff_completed E hpos hreflect₁).mpr
-    rw [completedDedekindZeta_one_sub]
-    exact (dedekindZetaC_eq_zero_iff_completed E h₀ h₁).mp hs
-  · exact heq
-  · exact (hE s hgt h₁ hs).elim
+  apply dedekindZetaZerosOnLine_of_rightStrip_ne_zero
+  intro s h₀ h₁
+  have hpos : 0 < s.re := by linarith
+  rw [dedekindZetaC_s3_eq_mul_cubicFactor_sq e hψ hpos h₁]
+  refine mul_ne_zero (fun hz ↦ h₀.ne' ?_) (pow_ne_zero _ (hL s h₀ h₁))
+  exact dedekindZetaZerosOnLine_quadratic _ (finrank_s3QuadraticField e) s hpos h₁ hz
 
 /-- A square-root bound with an arbitrary positive exponent loss for the twisted
 von Mangoldt sum would prove GRH for the corresponding primitive cubic factor. -/

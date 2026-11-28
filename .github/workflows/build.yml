@@ -363,7 +363,11 @@ jobs:
             ERH.s3CubicHeckeGRH_iff_forall_extendedRiemannHypothesis_s3 \
             ERH.heckeLFunctionC_ne_zero_of_vonMangoldtSum_isBigO \
             ERH.heckeGRH_s3_of_rightStrip_ne_zero \
-            ERH.heckeGRH_s3_of_vonMangoldtSum_isBigO >> expected-erh-axioms.log
+            ERH.heckeGRH_s3_of_vonMangoldtSum_isBigO \
+            ERH.dedekindZetaZerosOnLine_of_rightStrip_ne_zero \
+            ERH.analyticAt_primePsiErrorTransform_of_isBigO \
+            ERH.zeroFreeRightOf_dedekindZetaC_of_primePsi_sub_isBigO \
+            ERH.extendedRiemannHypothesis_of_primePsi_sub_isBigO >> expected-erh-axioms.log
           # Lean wraps the axiom list for declarations with long names.
           if ! diff -u expected-erh-axioms.log <(sed -z 's/\n \+/ /g' erh-axioms.log); then
             echo "::error::The ERH axioms must match the expected lists."
