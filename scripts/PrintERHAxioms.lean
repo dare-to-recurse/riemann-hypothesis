@@ -2,6 +2,8 @@ import ERH.DedekindZeta
 import ERH.DedekindZeta.EulerProduct
 import ERH.HeckeEquivalence
 import ERH.Main
+import ERH.RayThetaCone
+import ERH.RayThetaDecay
 import ERH.Specification
 
 #print axioms ERH.dedekindERH_iff_dedekindZetaZerosOnLine
@@ -79,3 +81,17 @@ import ERH.Specification
 #print axioms ERH.HasPrimitiveHeckeContinuation.hasHeckeContinuation
 #print axioms ERH.HasPrimitiveHeckeContinuation.analyticAt
 #print axioms ERH.hasPrimitiveHeckeContinuation_rat
+#print axioms ERH.rayClass_finiteCharacterField_mul_harmonicFactor
+#print axioms ERH.rayClass_primitive_finiteCharacterField_mul_harmonicFactor
+#print axioms ERH.rayClass_integral_weighted_thetaSummand
+#print axioms ERH.rayClass_integral_weighted_thetaSummand_of_span_eq_mul
+#print axioms ERH.weightedThetaSummand_unit_mul
+#print axioms ERH.integrable_weightedThetaSummand
+#print axioms ERH.tsum_unit_setIntegral_weightedThetaSummand
+#print axioms ERH.rayClass_tsum_unit_setIntegral_weightedThetaSummand
+#print axioms ERH.tsum_rayClass_residueCharacter_eq_zero
+#print axioms ERH.summable_setIntegral_norm_weightedThetaSummand
+#print axioms ERH.integral_unitCone_weightedHeckeTheta_sub
+#print axioms ERH.integral_unitCone_weightedHeckeTheta_sub_eq_rayClassSum
+#print axioms ERH.exists_norm_weightedThetaNonzero_le
+#print axioms ERH.exists_norm_weightedThetaNonzero_inv_surfaceScale_le

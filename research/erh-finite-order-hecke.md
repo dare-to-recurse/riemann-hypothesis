@@ -71,7 +71,8 @@ the application once those inputs are proved.
 
 The pinned `Hecke.ModulusOne` proves continuation for all ordinary ideal class
 characters. The pinned `DirichletCharacter.Primitive.RayClass` and Mathlib's
-Dirichlet continuation give continuation for every ray character over ℚ.
+Dirichlet continuation give continuation and strip holomorphy for every ray
+character over ℚ.
 `ERH.FiniteOrderHecke` checks both specializations. The pinned
 `DedekindZeta.CompletedPartialZeta` constructs completed partial zeta functions
 of ordinary ideal classes. The repository's
@@ -81,6 +82,26 @@ the partial functions it studies.
 For an arbitrary number field and primitive ray class character, the needed
 assertion is `HasHeckeContinuation η` and `AnalyticAt ℂ (heckeLFunctionC η) s`
 throughout `0 < s.re < 1`. Both assertions require an analytic argument
-beyond the pinned change-of-modulus and normal-form results. The next step is
-to extend the partial-zeta theta argument to ray conditions and real signs,
-or import a compatible proof of continuation and strip holomorphy.
+beyond the pinned change-of-modulus and normal-form results.
+
+[`ERH.RayTheta`](../src/ERH/RayTheta.lean) now identifies the integrated
+primitive theta summand with the ray ideal weight and its archimedean
+gamma factors. The proof includes odd real places and nonzero lattice
+points at which the finite coefficient vanishes. When an integral element
+generates a product of ideals, the contribution splits into the two
+ideal weights and the gamma factor. The unit covariance and torsion
+identity give this contribution for a full unit orbit.
+
+[`ERH.RayThetaCone`](../src/ERH/RayThetaCone.lean) justifies exchanging the
+lattice sum with integration and unfolds the result into an ordinary
+ideal class sum for `Re(s) > 1`. The pinned `Grossencharacter.MellinKernel`
+identifies the same cone integral with a Mellin transform and explicit
+scaling factors.
+
+For continuation, apply the shifted harmonic Poisson identity in
+`Theta.Harmonic` to each congruence-lattice coset. Positive harmonic
+degree or the checked zero residue-character mean can remove the zero
+Fourier mode. [`ERH.RayThetaDecay`](../src/ERH/RayThetaDecay.lean) proves a
+uniform small-radius bound for the remaining dual terms with bounded
+coefficients. The next step is to prove the exact Poisson expansion over
+the finite coset set and apply the bound to the centered Mellin kernel.

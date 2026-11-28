@@ -58,6 +58,11 @@ its conditional continuation and zero transfer, and the conditional
 finite-order Hecke equivalence. The reference is
 [`ERHHeckeChallenge.lean`](../ERHHeckeChallenge.lean).
 
+On `2c43011b3`, the Lake build and 74-declaration axiom audit passed.
+Comparator matched all four statements and passed the axiom gate. Nanoda
+accepted the export. Lean's default-kernel replay was still running at
+the integration checkpoint.
+
 ```sh
 PATH="$(lean --print-prefix)/bin:$PATH" lake comparator --config comparator-erh-hecke.json
 lake env lean research/ERHFiniteOrderHeckeChecks.lean
