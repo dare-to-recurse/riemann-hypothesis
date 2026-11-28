@@ -27,6 +27,14 @@ square root of the polynomial discriminant `−108`, and scaling it by
 applies the relative abelian factorization to the cyclic cubic layer.
 `ERH.dedekindZetaC_s3_eq_mul_cubicFactors` identifies the three factors in
 the strip under `ERH.HasPrimitiveHeckeContinuation` over the quadratic
-base. The two nontrivial factors are the primitive pullbacks of a character
-and its inverse. The equality of those factors and the identity for the
-nonnormal cubic field remain to be proved.
+base. The two nontrivial factors are the primitive pullbacks of an
+order-three character and its inverse.
+
+[`ERH.SymmetricThreeConjugation`](../src/ERH/SymmetricThreeConjugation.lean)
+transports primes, norms, arithmetic Frobenius and inertia along an odd
+automorphism of the sextic field and its restriction to the quadratic base.
+`ERH.heckeLFunctionC_s3_inv` uses the resulting equality of Euler products,
+including factors at ramified primes. Under the same continuation assumption,
+`ERH.dedekindZetaC_s3_eq_mul_cubicFactor_sq` gives the squared-factor identity
+for the sextic zeta in the strip. The identity for the nonnormal cubic field
+and the explicit bad-prime checks remain open.

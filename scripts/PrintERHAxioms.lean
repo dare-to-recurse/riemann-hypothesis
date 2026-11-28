@@ -7,6 +7,7 @@ import ERH.RayThetaDecay
 import ERH.RayThetaPoisson
 import ERH.Specification
 import ERH.SymmetricThreeCharacters
+import ERH.SymmetricThreeConjugation
 import ERH.SymmetricThreeFactorization
 import ERH.SymmetricThreeFields
 
@@ -133,5 +134,11 @@ import ERH.SymmetricThreeFields
 #print axioms ERH.exists_s3_nontrivial_character
 #print axioms ERH.s3_character_cases
 #print axioms ERH.s3_character_inv_ne
+#print axioms ERH.orderOf_s3_character
 #print axioms ERH.s3ArtinRayCharacter
 #print axioms ERH.dedekindZetaC_s3_eq_mul_cubicFactors
+#print axioms ERH.rayClassCharacter_hasProd_eulerFactor
+#print axioms ERH.under_map_of_compatible_equiv
+#print axioms ERH.isArithFrobAt_map_of_compatible_equiv
+#print axioms ERH.heckeLFunctionC_s3_inv
+#print axioms ERH.dedekindZetaC_s3_eq_mul_cubicFactor_sq

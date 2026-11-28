@@ -185,6 +185,19 @@ theorem prod_eulerFactor_primitiveArtin (v : HeightOneSpectrum (𝓞 K)) (s : �
   simp_rw [hweights]
   exact abelian_localEulerFactor_full v Q hσ s
 
+/-- A ray character's Euler product on the half-plane of absolute convergence, with the
+inverse denominator written using the negative power of the prime norm. -/
+theorem rayClassCharacter_hasProd_eulerFactor {𝔪 : Modulus K} (η : RayClassCharacter 𝔪)
+    (s : ℂ) (hs : 1 < s.re) :
+    HasProd (fun v : HeightOneSpectrum (𝓞 K) ↦
+      (1 - η.toMultiplicativeIdealWeight v.asIdeal * (v.asIdeal.absNorm : ℂ) ^ (-s))⁻¹)
+      (LSeries (normCoeff K η.toUnitaryIdealWeight.toIdealArithmeticFunction) s) := by
+  have hsum := summable_idealTerm_of_unitary_of_one_lt_re η.toUnitaryIdealWeight hs
+  simp only [UnitaryIdealWeight.toIdealArithmeticFunction_eq_val,
+    RayClassCharacter.val_toUnitaryIdealWeight] at hsum ⊢
+  simpa only [div_eq_mul_inv, Complex.cpow_neg] using
+    η.toMultiplicativeIdealWeight.hasProd_eulerFactor hsum
+
 open Classical in
 /-- On the half-plane of absolute convergence, the Dedekind zeta function of the top field is
 exactly the product of the primitive Hecke series attached to the Galois characters. -/
@@ -194,19 +207,8 @@ theorem dedekindZeta_eq_prod_primitiveArtinSeries (s : ℂ) (hs : 1 < s.re) :
         LSeries (normCoeff K
           (primitiveArtinRayCharacter ψ).toUnitaryIdealWeight.toIdealArithmeticFunction) s := by
   have hζ := dedekindZeta_hasProd_relative (K := K) (L := L) s hs
-  have hψ (ψ : Gal(L/K) →* ℂˣ) :
-      HasProd (fun v : HeightOneSpectrum (𝓞 K) ↦
-        (1 - (primitiveArtinRayCharacter ψ).toMultiplicativeIdealWeight v.asIdeal *
-              (v.asIdeal.absNorm : ℂ) ^ (-s))⁻¹)
-        (LSeries (normCoeff K
-          (primitiveArtinRayCharacter ψ).toUnitaryIdealWeight.toIdealArithmeticFunction) s) := by
-    let η := primitiveArtinRayCharacter ψ
-    have hsum := summable_idealTerm_of_unitary_of_one_lt_re η.toUnitaryIdealWeight hs
-    simp only [UnitaryIdealWeight.toIdealArithmeticFunction_eq_val,
-      RayClassCharacter.val_toUnitaryIdealWeight] at hsum ⊢
-    simpa only [div_eq_mul_inv, Complex.cpow_neg] using
-      η.toMultiplicativeIdealWeight.hasProd_eulerFactor hsum
-  have h := hasProd_prod (s := Finset.univ) (fun ψ _ ↦ hψ ψ)
+  have h := hasProd_prod (s := Finset.univ) fun (ψ : Gal(L/K) →* ℂˣ) _ ↦
+    rayClassCharacter_hasProd_eulerFactor (primitiveArtinRayCharacter ψ) s hs
   simp_rw [prod_eulerFactor_primitiveArtin] at h
   exact hζ.unique h
 

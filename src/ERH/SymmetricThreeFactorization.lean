@@ -63,6 +63,18 @@ theorem s3_character_inv_ne (e : Gal(E/ℚ) ≃* Equiv.Perm (Fin 3))
   intro g
   simpa [χ] using DFunLike.congr_fun h (a.symm g)
 
+/-- Every nontrivial character of the cyclic cubic layer has order three. -/
+theorem orderOf_s3_character (e : Gal(E/ℚ) ≃* Equiv.Perm (Fin 3))
+    {ψ : Gal(E/(s3QuadraticField e)) →* ℂˣ} (hψ : ψ ≠ 1) : orderOf ψ = 3 := by
+  have hcard : Nat.card Gal(E/(s3QuadraticField e)) = 3 :=
+    (Nat.card_congr (s3QuadraticGaloisEquiv e).toEquiv).trans card_alternatingGroup_fin_three
+  have hψ3 : ψ ^ 3 = 1 := by
+    ext g : 1
+    rw [MonoidHom.pow_apply, ← map_pow, ← hcard, pow_card_eq_one', map_one,
+      MonoidHom.one_apply]
+  exact (Nat.dvd_prime Nat.prime_three).mp (orderOf_dvd_of_pow_eq_one hψ3) |>.resolve_left
+    (fun h ↦ hψ (orderOf_eq_one_iff.mp h))
+
 variable [IsGalois ℚ E]
 
 /-- The primitive ray presentation of a character from the cyclic cubic layer. -/
