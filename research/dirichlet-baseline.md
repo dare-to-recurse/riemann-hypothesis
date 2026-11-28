@@ -28,7 +28,7 @@ PATH="$(lean --print-prefix)/bin:$PATH" lake comparator --config comparator.json
 | `lake exe cache get` | Passed with network access outside the default execution sandbox. Restored 802 project modules from the record for build inputs matching `7fbd6b29088aa33ec2141494a0b7101098acce71`, with SHA-256 checks and `lake build --no-build`. |
 | `lake build` | Passed with the restored cache. Inherited linter warnings were replayed. No default build module reported `sorry`. |
 | `lake env lean scripts/PrintAxioms.lean` | All five declarations printed exactly `[propext, Classical.choice, Quot.sound]`. |
-| Comparator with nanoda | The default execution sandbox blocked Comparator's nested `bwrap` network namespace. With `bwrap` running outside that sandbox, both Lake targets built. The statement and kernel verdicts are pending. |
+| Comparator with nanoda | The default execution sandbox blocked Comparator's nested `bwrap` network namespace. Outside that sandbox, Comparator built both targets, matched all five statements, and passed the axiom check. Nanoda accepted the solution. Lean's kernel replay is pending. |
 
 The first cache restore and the first `lake build` stopped during dependency
 resolution because the default execution sandbox could not resolve `github.com`.
@@ -101,9 +101,12 @@ and positivity of `D.m`, `D.a` and `#D.bPlaces` to solve for `R_{q₀}(x)`.
 combines the short-form and spanning bounds (A and B) with the lower bound
 for the same covolume plus twice the index (C). Cancellation of the common
 main amount yields `D.m * D.totalRemainder ≤ D.f * D.a * D.logB^5`.
-The lattice twists in C are allowed choices for each `PrimePadicIso` and
-enter determinant heights and integrality. The analytic twists in the zero
-criterion are characters obtained by multiplying by a Legendre symbol.
+The lattice twists in C are regular families of `D.MFoldTwist`, one for each
+`PrimePadicIso`. They are built from tame characters for the auxiliary unitary
+groups. Their powers control the integrality of the lifts, and the ratios of
+twisted and untwisted Hecke values enter the determinant-height bound. The
+analytic twists in the zero criterion multiply a Dirichlet character
+by a Legendre symbol. [Regular families](../src/New/Determinant/Twist/FitTwists.lean#L234)
 
 [`New.Parameters`](../src/New/Reduction/Data/FieldsAndPlaces.lean#L73)
 fixes `q₀` and `d`, and thereby the imaginary quadratic `K = QuadField d`
@@ -121,6 +124,17 @@ period and remainder calibration to feed an arbitrary-base criterion.
 ## Reusable interfaces
 
 The exact source signatures below use the notation of their defining files.
+
+[`New.exists_entireL_quadTwist_ne_zero`](../src/Lib/Analytic/QuadraticTwist.lean#L795)
+is the specialized choice theorem needed before the general analytic step.
+
+```lean
+{N : ℕ} [NeZero N] {β : ℝ} (H : ℝ) {a : ZMod N}
+    (hβ : 1 / 2 < β) (ha : IsUnit a)
+    (h_class : ∀ d : Primes, ((d : ℕ) : ZMod N) = a → (d : ℕ) % 8 = 7 ∧ N.Coprime d) :
+    ∃ d : Primes, ((d : ℕ) : ZMod N) = a ∧ ∀ (ξ : DirichletCharacter ℂ N) (s : ℂ),
+      β ≤ s.re → |s.im| ≤ H → entireL (quadTwist ξ d) s ≠ 0
+```
 
 [`New.IsPolar.landau`](../src/Lib/Analytic/Landau.lean#L229)
 
