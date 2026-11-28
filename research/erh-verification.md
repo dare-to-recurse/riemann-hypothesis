@@ -34,8 +34,8 @@ is spelled out in [`ERH.Statements`](../src/ERH/Statements.lean).
 
 On revision `49ef49074`, the default Lake build and both axiom printouts
 passed. Comparator matched all six statements and passed its axiom gate.
-Nanoda accepted the six-theorem solution export. Lean's own replay of the
-export is still running.
+Both nanoda and Lean's default kernel accepted the six-theorem solution
+export. Comparator exited successfully.
 
 The Milestone 02 configuration also compares the cyclotomic, quadratic,
 cyclotomic-subfield, and abelian theorems. To check the worked examples after

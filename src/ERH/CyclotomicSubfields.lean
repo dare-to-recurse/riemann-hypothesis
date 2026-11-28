@@ -32,6 +32,8 @@ public section
 open NumberField Ideal AlgHom IsDedekindDomain
 open scoped NumberField IsMulCommutative
 
+universe u
+
 namespace ERH
 
 variable {n : ℕ} [NeZero n] {L : Type*} [Field L] [NumberField L]
@@ -233,7 +235,7 @@ theorem exists_analytic_factor_cyclotomicSubfield (n : ℕ) [NeZero n]
 omit [IsAbelianGalois ℚ L] in
 /-- Every subfield of a finite rational cyclotomic field satisfies pointwise ERH. -/
 theorem dedekindZetaZerosOnLine_of_cyclotomic_subfield (n : ℕ) [NeZero n]
-    (L : Type*) [Field L] [NumberField L] [IsCyclotomicExtension {n} ℚ L]
+    (L : Type u) [Field L] [NumberField L] [IsCyclotomicExtension {n} ℚ L]
     (E : IntermediateField ℚ L) :
     ∀ s : ℂ, 0 < s.re → s.re < 1 → dedekindZetaC E s = 0 → s.re = 1 / 2 := by
   intro s hs₀ hs₁ hz

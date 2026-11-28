@@ -6,6 +6,8 @@ import Mathlib.NumberTheory.NumberField.Cyclotomic.Galois
 /-! Independent ERH statements alongside the inherited challenge declarations.
 This module is only a reference for Comparator. -/
 
+universe u
+
 theorem ERH.dedekindZetaZerosOnLine_rat :
     ∀ s : ℂ, 0 < s.re → s.re < 1 → TauCeti.LFunctions.dedekindZetaC ℚ s = 0 →
       s.re = 1 / 2 := by
@@ -24,7 +26,7 @@ theorem ERH.dedekindZetaZerosOnLine_quadratic (K : Type*) [Field K] [NumberField
   sorry
 
 theorem ERH.dedekindZetaZerosOnLine_of_cyclotomic_subfield (n : ℕ) [NeZero n]
-    (L : Type*) [Field L] [NumberField L] [IsCyclotomicExtension {n} ℚ L]
+    (L : Type u) [Field L] [NumberField L] [IsCyclotomicExtension {n} ℚ L]
     (E : IntermediateField ℚ L) :
     ∀ s : ℂ, 0 < s.re → s.re < 1 → TauCeti.LFunctions.dedekindZetaC E s = 0 →
       s.re = 1 / 2 := by
