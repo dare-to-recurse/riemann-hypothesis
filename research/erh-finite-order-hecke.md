@@ -32,6 +32,25 @@ as required by the pinned global class field correspondence.
 the degree-one quotient and the nonfaithful character on the ray class group
 of modulus twelve.
 
+## Relative abelian factorization
+
+[`ERH.AbelianArtin`](../src/ERH/AbelianArtin.lean) identifies the conductor of
+each Artin pullback with that of its kernel field. At each finite prime, a
+character nontrivial on inertia has primitive weight zero. A character
+trivial on inertia has the arithmetic Frobenius value of the unramified
+kernel field at that prime.
+
+[`ERH.AbelianFactorization`](../src/ERH/AbelianFactorization.lean) computes
+the product of Euler factors by passing to the inertia quotient. It proves
+the exact relative zeta product on `Re(s) > 1` with the base zeta as its
+trivial factor. Meromorphic uniqueness gives the identity at a point of
+the open strip when the factors have continuation and are holomorphic
+there. The resulting finite product gives both zero transfers, including
+simultaneous zeros. Over ℚ the continuation and holomorphy requirements
+follow from the Dirichlet comparison. Lean checks the factorization and
+both zero transfers on the real cyclic cubic subfield of ℚ(ζ₇) in
+[`ERHAbelianFactorizationChecks.lean`](ERHAbelianFactorizationChecks.lean).
+
 ## Continuation needed for relative abelian factorization
 
 The pinned `Hecke.ModulusOne` proves continuation for all ordinary ideal class

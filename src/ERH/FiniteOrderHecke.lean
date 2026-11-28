@@ -95,6 +95,14 @@ def HasHeckeContinuation (η : RayClassCharacter 𝔪) : Prop :=
   EqOn (heckeLFunctionC η) (LSeries (normCoeff K η.toUnitaryIdealWeight.toIdealArithmeticFunction))
     {s | 1 < s.re}
 
+/-- Read the continued L-function as its Dirichlet series in the half-plane of absolute
+convergence when continuation has been established. -/
+theorem heckeLFunctionC_eq_LSeries_of_hasHeckeContinuation (η : RayClassCharacter 𝔪)
+    (h : HasHeckeContinuation η) {s : ℂ} (hs : 1 < s.re) :
+    heckeLFunctionC η s =
+      LSeries (normCoeff K η.toUnitaryIdealWeight.toIdealArithmeticFunction) s :=
+  h hs
+
 /-- The canonical continuation agrees with the series exactly when a whole-plane meromorphic
 normal form extending the series exists. -/
 theorem hasHeckeContinuation_iff_exists (η : RayClassCharacter 𝔪) :
@@ -140,6 +148,49 @@ theorem hasHeckeContinuation_rat {𝔪 : Modulus ℚ} (η : RayClassCharacter �
     ψ.character.LFunction_eq_LSeries hs]
   exact LSeries_congr (fun {_} hn ↦
     (PrimitiveDirichletCharacter.normCoeff_toPrimitiveRayClassCharacter ψ hn).symm) s
+
+/-- Every continued ray class L-function over ℚ is holomorphic away from the possible
+principal pole at one. -/
+theorem analyticAt_heckeLFunctionC_rat {𝔪 : Modulus ℚ} (η : RayClassCharacter 𝔪)
+    {s : ℂ} (hs : s ≠ 1) : AnalyticAt ℂ (heckeLFunctionC η) s := by
+  let b := PrimitiveRayClassCharacter.of η
+  let ψ := PrimitiveDirichletCharacter.toPrimitiveRayClassCharacter.symm b
+  have hψ : PrimitiveDirichletCharacter.toPrimitiveRayClassCharacter ψ = b :=
+    PrimitiveDirichletCharacter.toPrimitiveRayClassCharacter.apply_symm_apply b
+  have hprim : AnalyticAt ℂ (heckeLFunctionC b.character) s := by
+    apply ((meromorphicNFOn_heckeLFunctionC b.character)
+      (mem_univ s)).meromorphicOrderAt_nonneg_iff_analyticAt.mp
+    rw [← hψ, meromorphicOrderAt_congr
+      (PrimitiveDirichletCharacter.heckeLFunctionC_toPrimitiveRayClassCharacter_eventuallyEq ψ s)]
+    exact (ψ.character.analyticAt_LFunction (.inl hs)).meromorphicOrderAt_nonneg
+  apply ((meromorphicNFOn_heckeLFunctionC η)
+    (mem_univ s)).meromorphicOrderAt_nonneg_iff_analyticAt.mp
+  rw [meromorphicOrderAt_congr (heckeLFunctionC_eventuallyEq_primitive η s)]
+  exact (hprim.fun_mul
+    ((b.character.differentiable_eulerCorrection 𝔪).analyticAt s)).meromorphicOrderAt_nonneg
+
+/-- The analytic input for the finite-order equivalence consists of meromorphic continuation
+of each primitive series and holomorphy of its continued function in the open strip. -/
+def HasPrimitiveHeckeContinuation (K : Type*) [Field K] [NumberField K] : Prop :=
+  ∀ {𝔪 : Modulus K} (η : RayClassCharacter 𝔪), η.IsPrimitive →
+    HasHeckeContinuation η ∧ AnalyticOnNhd ℂ (heckeLFunctionC η) {s | 0 < s.re ∧ s.re < 1}
+
+theorem HasPrimitiveHeckeContinuation.hasHeckeContinuation
+    (h : HasPrimitiveHeckeContinuation K) {η : RayClassCharacter 𝔪} (hη : η.IsPrimitive) :
+    HasHeckeContinuation η :=
+  (h η hη).1
+
+theorem HasPrimitiveHeckeContinuation.analyticAt
+    (h : HasPrimitiveHeckeContinuation K) {η : RayClassCharacter 𝔪} (hη : η.IsPrimitive)
+    {s : ℂ} (h₀ : 0 < s.re) (h₁ : s.re < 1) : AnalyticAt ℂ (heckeLFunctionC η) s :=
+  (h η hη).2 s ⟨h₀, h₁⟩
+
+/-- The rational field satisfies both analytic hypotheses for arbitrary primitive conductors. -/
+theorem hasPrimitiveHeckeContinuation_rat : HasPrimitiveHeckeContinuation ℚ := by
+  intro 𝔪 η _
+  refine ⟨hasHeckeContinuation_rat η, fun s hs ↦ ?_⟩
+  have h₁ := hs.2
+  exact analyticAt_heckeLFunctionC_rat η (by rintro rfl; simp at h₁)
 
 /-- The strip predicate of a finite-order idèle class character asserts genuine continuation
 and the critical-line property at its minimal conductor. -/
