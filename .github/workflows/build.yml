@@ -219,7 +219,36 @@ jobs:
             ERH.heckeClassField_realParity_eq_one_iff \
             ERH.heckeClassField_finiteComponent \
             ERH.heckeClassField_finiteComponent_uniformizer \
-            ERH.heckeClassField_infiniteComponent > expected-erh-axioms.log
+            ERH.heckeClassField_infiniteComponent \
+            ERH.rayClass_finiteCharacterField_mul_harmonicFactor \
+            ERH.rayClass_primitive_finiteCharacterField_mul_harmonicFactor \
+            ERH.rayClass_integral_weighted_thetaSummand \
+            ERH.rayClass_integral_weighted_thetaSummand_of_span_eq_mul \
+            ERH.weightedThetaSummand_unit_mul \
+            ERH.integrable_weightedThetaSummand \
+            ERH.tsum_unit_setIntegral_weightedThetaSummand \
+            ERH.rayClass_tsum_unit_setIntegral_weightedThetaSummand \
+            ERH.tsum_rayClass_residueCharacter_eq_zero \
+            ERH.summable_setIntegral_norm_weightedThetaSummand \
+            ERH.integral_unitCone_weightedHeckeTheta_sub \
+            ERH.integral_unitCone_weightedHeckeTheta_sub_eq_rayClassSum \
+            ERH.weightedThetaNonzero_def \
+            ERH.exists_norm_weightedThetaNonzero_le \
+            ERH.exists_norm_weightedThetaNonzero_inv_surfaceScale_le \
+            ERH.ideal_quotient_mk_surjective_of_isCoprime \
+            ERH.idealResidueProductEquiv \
+            ERH.idealResidueLatticeEquiv \
+            ERH.idealResidueLatticeEquiv_spec \
+            ERH.tsum_ideal_eq_sum_residue_tsum_congruenceLattice \
+            ERH.residueThetaDualCoefficient \
+            ERH.norm_residueThetaDualCoefficient_le \
+            ERH.summable_residue_mul_harmonic_mul_archGaussian \
+            ERH.tsum_ideal_residue_mul_harmonic_mul_archGaussian_poisson \
+            ERH.heckeTheta_eq_tsum_residue_mul_harmonic_mul_archGaussian \
+            ERH.heckeTheta_eq_residuePoisson \
+            ERH.weighted_heckeTheta_eq_residuePoisson \
+            ERH.residueThetaDualCoefficient_zero \
+            ERH.exists_norm_weighted_heckeTheta_sub_zeroMode_surfaceScale_le > expected-erh-axioms.log
           # Lean wraps the axiom list for declarations with long names.
           if ! diff -u expected-erh-axioms.log <(sed -z 's/\n \+/ /g' erh-axioms.log); then
             echo "::error::The ERH declarations must depend on exactly propext, Classical.choice and Quot.sound."
