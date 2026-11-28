@@ -191,7 +191,9 @@ jobs:
             ERH.dedekindZetaC_mul_levelCorrection_eq_prod_cyclotomicSubfield \
             ERH.exists_analytic_factor_cyclotomicSubfield \
             ERH.dedekindZetaZerosOnLine_of_cyclotomic_subfield \
-            ERH.extendedRiemannHypothesis_of_cyclotomic_subfield > expected-erh-axioms.log
+            ERH.extendedRiemannHypothesis_of_cyclotomic_subfield \
+            ERH.dedekindZetaZerosOnLine_of_isAbelianGalois \
+            ERH.extendedRiemannHypothesis_of_isAbelianGalois > expected-erh-axioms.log
           # Lean wraps the axiom list for declarations with long names.
           if ! diff -u expected-erh-axioms.log <(sed -z 's/\n \+/ /g' erh-axioms.log); then
             echo "::error::The ERH declarations must depend on exactly propext, Classical.choice and Quot.sound."

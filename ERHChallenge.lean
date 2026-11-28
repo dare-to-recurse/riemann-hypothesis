@@ -46,3 +46,13 @@ theorem ERH.extendedRiemannHypothesis_of_cyclotomic_subfield (n : ℕ) [NeZero n
     (L : Type*) [Field L] [NumberField L] [IsCyclotomicExtension {n} ℚ L]
     (E : IntermediateField ℚ L) : ERH.ExtendedRiemannHypothesis E := by
   sorry
+
+theorem ERH.dedekindZetaZerosOnLine_of_isAbelianGalois (K : Type*) [Field K] [NumberField K]
+    [IsAbelianGalois ℚ K] :
+    ∀ s : ℂ, 0 < s.re → s.re < 1 → TauCeti.LFunctions.dedekindZetaC K s = 0 →
+      s.re = 1 / 2 := by
+  sorry
+
+theorem ERH.extendedRiemannHypothesis_of_isAbelianGalois (K : Type*) [Field K] [NumberField K]
+    [IsAbelianGalois ℚ K] : ERH.ExtendedRiemannHypothesis K := by
+  sorry
