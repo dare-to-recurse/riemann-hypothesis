@@ -6,6 +6,7 @@ import ERH.RayThetaCone
 import ERH.RayThetaDecay
 import ERH.Specification
 import ERH.SymmetricThreeCharacters
+import ERH.SymmetricThreeFactorization
 import ERH.SymmetricThreeFields
 
 #print axioms ERH.dedekindERH_iff_dedekindZetaZerosOnLine
@@ -113,3 +114,8 @@ import ERH.SymmetricThreeFields
 #print axioms ERH.coe_s3QuadraticGaloisEquiv_apply
 #print axioms ERH.isCyclic_over_s3QuadraticField
 #print axioms ERH.isAbelianGalois_over_s3QuadraticField
+#print axioms ERH.exists_s3_nontrivial_character
+#print axioms ERH.s3_character_cases
+#print axioms ERH.s3_character_inv_ne
+#print axioms ERH.s3ArtinRayCharacter
+#print axioms ERH.dedekindZetaC_s3_eq_mul_cubicFactors
