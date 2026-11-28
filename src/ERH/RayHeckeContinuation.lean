@@ -3,6 +3,7 @@ module
 public import ERH.RayThetaCone
 public import ERH.RayThetaMellin
 public import ERH.FiniteOrderHecke
+import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Analytic
 import TauCeti.NumberTheory.NumberField.Global.RayClass.Exact
 import TauCeti.NumberTheory.NumberField.Global.RayClass.Integral
 import TauCeti.Analysis.SpecialFunctions.Gamma.Order
@@ -290,6 +291,25 @@ theorem hasPrimitiveHeckeContinuation (K : Type*) [Field K] [NumberField K] :
 theorem hasHeckeContinuation (η : RayClassCharacter 𝔪) : HasHeckeContinuation η := by
   rw [← PrimitiveRayClassCharacter.induced_character_of η, hasHeckeContinuation_induced_iff]
   exact hasHeckeContinuation_of_isPrimitive _ (PrimitiveRayClassCharacter.of η).isPrimitive
+
+/-- Absolute convergence of the Euler product gives nonvanishing in the initial half-plane. -/
+theorem heckeLFunctionC_ne_zero_of_one_lt_re (η : RayClassCharacter 𝔪) {s : ℂ}
+    (hs : 1 < s.re) : heckeLFunctionC η s ≠ 0 := by
+  rw [heckeLFunctionC_eq_LSeries_of_hasHeckeContinuation η (hasHeckeContinuation η) hs]
+  have hsum := TauCeti.summable_idealTerm_of_unitary_of_one_lt_re η.toUnitaryIdealWeight hs
+  simp only [TauCeti.UnitaryIdealWeight.toIdealArithmeticFunction_eq_val,
+    RayClassCharacter.val_toUnitaryIdealWeight] at hsum ⊢
+  exact η.toMultiplicativeIdealWeight.LSeries_ne_zero_of_summable_idealTerm hsum
+
+/-- The continued Hecke function has finite meromorphic order at every point. -/
+theorem meromorphicOrderAt_heckeLFunctionC_ne_top (η : RayClassCharacter 𝔪) (s : ℂ) :
+    meromorphicOrderAt (heckeLFunctionC η) s ≠ ⊤ := by
+  have h₂ : 1 < (2 : ℂ).re := by norm_num
+  have h := meromorphicNFOn_heckeLFunctionC η
+  have ho := (h (mem_univ (2 : ℂ))).meromorphicOrderAt_eq_zero_iff.mpr
+    (heckeLFunctionC_ne_zero_of_one_lt_re η h₂)
+  exact h.meromorphicOn.meromorphicOrderAt_ne_top_of_isPreconnected isPreconnected_univ
+    (mem_univ 2) (mem_univ s) (by rw [ho]; simp)
 
 /-- A ray presentation is holomorphic on the open right half-plane away from one, with its
 finite Euler correction included. -/

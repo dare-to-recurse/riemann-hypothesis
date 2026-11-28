@@ -66,19 +66,9 @@ theorem heckeLFunctionC_ne_zero_of_vonMangoldtSum_isBigO (η : RayClassCharacter
   rw [← meromorphicOrderAt_congr hev] at hnonneg
   change 0 ≤ meromorphicOrderAt (-logDeriv L) s at hnonneg
   rw [← meromorphicOrderAt_neg (f := logDeriv L)] at hnonneg
-  have hne₂ : L 2 ≠ 0 := by
-    rw [hLS h₂]
-    have hsum := summable_idealTerm_of_unitary_of_one_lt_re η.toUnitaryIdealWeight h₂
-    simp only [UnitaryIdealWeight.toIdealArithmeticFunction_eq_val,
-      RayClassCharacter.val_toUnitaryIdealWeight] at hsum
-    exact χ.LSeries_ne_zero_of_summable_idealTerm hsum
-  have hNF₂ := meromorphicNFOn_heckeLFunctionC η (mem_univ (2 : ℂ))
-  have h₂order := hNF₂.meromorphicOrderAt_eq_zero_iff.mpr hne₂
-  have htop := hL.meromorphicOrderAt_ne_top_of_isPreconnected isPreconnected_univ
-    (mem_univ 2) (mem_univ s) (by rw [h₂order]; simp)
   have hsOrder : meromorphicOrderAt L s = 0 := by
     by_contra hn
-    rw [meromorphicOrderAt_logDeriv_eq_neg_one hn htop] at hnonneg
+    rw [meromorphicOrderAt_logDeriv_eq_neg_one hn (meromorphicOrderAt_heckeLFunctionC_ne_top η s)] at hnonneg
     exact (not_le_of_gt (show (-1 : WithTop ℤ) < 0 by decide)) hnonneg
   exact ((meromorphicNFOn_heckeLFunctionC η (mem_univ s)).meromorphicOrderAt_eq_zero_iff).mp hsOrder
 

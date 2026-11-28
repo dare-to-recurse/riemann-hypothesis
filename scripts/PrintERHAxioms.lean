@@ -1,5 +1,6 @@
 import ERH.DedekindPrimeCriterion
 import ERH.SymmetricThreePrimeSum
+import ERH.TwistedRieszCriterion
 import ERH.FixedFieldEulerProduct
 import ERH.SymmetricThreeCosets
 import ERH.SymmetricThreeCharacters
@@ -224,3 +225,8 @@ import ERH.Specification
 #print axioms ERH.analyticAt_primePsiErrorTransform_of_isBigO
 #print axioms ERH.zeroFreeRightOf_dedekindZetaC_of_primePsi_sub_isBigO
 #print axioms ERH.extendedRiemannHypothesis_of_primePsi_sub_isBigO
+
+#print axioms ERH.heckeLFunctionC_ne_zero_of_one_lt_re
+#print axioms ERH.meromorphicOrderAt_heckeLFunctionC_ne_top
+#print axioms ERH.ne_zero_of_twistedRieszRemainder_le
+#print axioms ERH.heckeLFunctionC_ne_zero_of_twistedRieszRemainder_le
