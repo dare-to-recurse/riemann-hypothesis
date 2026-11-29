@@ -1,3 +1,4 @@
+import ERH.CyclicLayer
 import ERH.SymmetricThreeCharacters
 import ERH.SymmetricThreeFields
 import ERH.SymmetricThreeReduction
@@ -19,6 +20,7 @@ noncomputable section
 open Polynomial Equiv Equiv.Perm IntermediateField MulAction TauCeti
 open Ideal IsDedekindDomain NumberField UniqueFactorizationMonoid
 open TauCeti.GlobalNumberFields
+open TauCeti.LFunctions
 open scoped NumberField
 
 namespace ERH
@@ -524,16 +526,55 @@ theorem cubeTwo_cubicHeckeWeight_two_or_three
     · rw [(cubeTwoSplittingField_local_degrees_three Q).1,
         (cubeTwoQuadraticField_local_degrees_three v).1] at ht
       omega
-  have : Finite (𝓞 F ⧸ Q.asIdeal.under (𝓞 F)) :=
-    Ideal.finiteQuotientOfFreeOfNeBot _ (HeightOneSpectrum.under (𝓞 F) Q).ne_bot
-  have htop : Q.asIdeal.inertia Gal(E/F) = ⊤ := by
-    apply Subgroup.eq_top_of_card_eq
-    rw [Ideal.card_inertia_eq_ramificationIdx (𝓞 F), he, IsGalois.card_aut_eq_finrank,
-      finrank_over_s3QuadraticField cubeTwoGaloisEquiv]
-  have hker : ¬ Q.asIdeal.inertia Gal(E/F) ≤ ψ.ker := by
-    simpa only [htop, top_le_iff, MonoidHom.ker_eq_top_iff] using hψ
-  obtain ⟨σ, hσ⟩ := NumberField.exists_isArithFrobAt F Q.asIdeal Q.ne_bot
-  exact (primitiveRayCharacter_artin_weight ψ v Q hσ).trans (ite_eq_right hker)
+  exact primitiveArtinWeight_eq_zero_of_ramified_prime_degree
+    (finrank_over_s3QuadraticField cubeTwoGaloisEquiv ▸ Nat.prime_three) hψ v Q
+    (he ▸ by decide)
+
+private abbrev CubeTwoResolvent := s3QuadraticField cubeTwoGaloisEquiv
+
+example (h : ExtendedRiemannHypothesis CubeTwoResolvent) : ExtendedRiemannHypothesis ℚ := by
+  have := isGalois_s3QuadraticField cubeTwoGaloisEquiv
+  have hprime : (Module.finrank ℚ CubeTwoResolvent).Prime := by
+    rw [finrank_s3QuadraticField cubeTwoGaloisEquiv]
+    exact Nat.prime_two
+  exact ((extendedRiemannHypothesis_prime_layer_iff hprime).mp h).1
+
+example (hBase : ExtendedRiemannHypothesis CubeTwoResolvent)
+    (hFactors : ∀ ψ : Gal(CubeTwoSplittingField/CubeTwoResolvent) →* ℂˣ,
+      ψ ≠ 1 → HeckeGRH (s3ArtinRayCharacter cubeTwoGaloisEquiv ψ)) :
+    ExtendedRiemannHypothesis CubeTwoSplittingField := by
+  have := isGalois_over_s3QuadraticField cubeTwoGaloisEquiv
+  have hprime : (Module.finrank CubeTwoResolvent CubeTwoSplittingField).Prime := by
+    rw [finrank_over_s3QuadraticField cubeTwoGaloisEquiv]
+    exact Nat.prime_three
+  exact (extendedRiemannHypothesis_prime_layer_iff hprime).mpr ⟨hBase, hFactors⟩
+
+example (Q : HeightOneSpectrum (𝓞 CubeTwoResolvent))
+    [Q.asIdeal.LiesOver (Ideal.span {(3 : ℤ)})]
+    {ψ : Gal(CubeTwoResolvent/ℚ) →* ℂˣ} (hψ : ψ ≠ 1) :
+    let _ : IsGalois ℚ CubeTwoResolvent := isGalois_s3QuadraticField cubeTwoGaloisEquiv
+    let hp : (Module.finrank ℚ CubeTwoResolvent).Prime := by
+      rw [finrank_s3QuadraticField cubeTwoGaloisEquiv]
+      exact Nat.prime_two
+    let _ : IsAbelianGalois ℚ CubeTwoResolvent := isAbelianGalois_of_prime_finrank hp
+    (primitiveArtinRayCharacter ψ).toMultiplicativeIdealWeight
+      (HeightOneSpectrum.under (𝓞 ℚ) Q).asIdeal = 0 := by
+  intro hG hp hA
+  exact primitiveArtinWeight_eq_zero_of_ramified_prime_degree hp hψ _ Q (by
+    rw [Ideal.ramificationIdx_ringOfIntegers_rat_eq_int, (cubeTwoQuadraticField_local_degrees_three Q).1]
+    decide)
+
+example {s : ℂ} (h₀ : 0 < s.re) (h₁ : s.re < 1)
+    {ψ : Gal(CubeTwoSplittingField/CubeTwoResolvent) →* ℂˣ} (hψ : ψ ≠ 1)
+    (hBase : dedekindZetaC CubeTwoResolvent s = 0)
+    (hFactor : heckeLFunctionC (s3ArtinRayCharacter cubeTwoGaloisEquiv ψ) s = 0) :
+    dedekindZetaC CubeTwoSplittingField s = 0 := by
+  classical
+  have := isAbelianGalois_over_s3QuadraticField cubeTwoGaloisEquiv
+  have hs : s ≠ 1 := by rintro rfl; simp at h₁
+  rw [dedekindZetaC_eq_mul_prod_nontrivialArtin (K := CubeTwoResolvent) h₀ hs]
+  refine (congrArg₂ (· * ·) hBase ?_).trans (mul_zero 0)
+  exact Finset.prod_eq_zero (i := ψ) (by simp [hψ]) hFactor
 
 example (h : S3CubicHeckeGRH) :
     ExtendedRiemannHypothesis CubeTwoSplittingField ∧
