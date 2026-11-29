@@ -2,6 +2,7 @@ import ERH.AbelianRieszBound
 import ERH.DedekindPrimeCriterion
 import ERH.DedekindRieszCriterion
 import ERH.DirichletRieszBound
+import ERH.SolvableGaloisTower
 import ERH.SymmetricThreePrimeSum
 import ERH.TwistedRieszCriterion
 import ERH.FixedFieldEulerProduct
@@ -252,3 +253,6 @@ import ERH.Specification
 #print axioms ERH.isPolar_dedekindRieszRemainder
 #print axioms ERH.dedekindZetaC_ne_zero_of_eventually_dedekindRieszRemainder_re_le_rpow
 #print axioms ERH.extendedRiemannHypothesis_of_eventually_dedekindRieszRemainder_re_le
+
+#print axioms ERH.fixedField_isGalois_and_aut_equiv_quotient
+#print axioms ERH.exists_prime_cyclic_galois_tower
