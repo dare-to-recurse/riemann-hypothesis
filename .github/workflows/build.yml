@@ -387,7 +387,9 @@ jobs:
             ERH.integral_dedekindRieszRemainder_mul_cpow \
             ERH.isPolar_dedekindRieszRemainder \
             ERH.dedekindZetaC_ne_zero_of_eventually_dedekindRieszRemainder_re_le_rpow \
-            ERH.extendedRiemannHypothesis_of_eventually_dedekindRieszRemainder_re_le >> expected-erh-axioms.log
+            ERH.extendedRiemannHypothesis_of_eventually_dedekindRieszRemainder_re_le \
+            ERH.fixedField_isGalois_and_aut_equiv_quotient \
+            ERH.exists_prime_cyclic_galois_tower >> expected-erh-axioms.log
           # Lean wraps the axiom list for declarations with long names.
           if ! diff -u expected-erh-axioms.log <(sed -z 's/\n \+/ /g' erh-axioms.log); then
             echo "::error::The ERH axioms must match the expected lists."
