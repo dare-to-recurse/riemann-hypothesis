@@ -273,3 +273,10 @@ import ERH.Specification
 #print axioms ERH.finrank_quarticTwoGaussianField
 #print axioms ERH.quarticTwoGaussianField_isGalois
 #print axioms ERH.finrank_over_quarticTwoGaussianField
+
+#print axioms ERH.quarticTwoFourthRoot_pow_four
+#print axioms ERH.quarticTwoGaussianField_adjoin_fourthRoot
+#print axioms ERH.quarticTwoSplittingField_isCyclic_over_gaussian
+#print axioms ERH.finranks_quarticTwoQuadraticField
+#print axioms ERH.quarticTwoQuadraticField_isGalois
+#print axioms ERH.quarticTwoSplittingField_isGalois_over_quadratic
