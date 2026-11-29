@@ -1,4 +1,5 @@
 import ERH.AbelianRieszBound
+import ERH.CyclicLayer
 import ERH.DedekindPrimeCriterion
 import ERH.DedekindRieszCriterion
 import ERH.DirichletRieszBound
@@ -256,3 +257,10 @@ import ERH.Specification
 
 #print axioms ERH.fixedField_isGalois_and_aut_equiv_quotient
 #print axioms ERH.exists_prime_cyclic_galois_tower
+
+#print axioms ERH.dedekindZetaC_eq_mul_prod_nontrivialArtin
+#print axioms ERH.dedekindZetaC_eq_zero_iff_base_or_nontrivialArtin_zero
+#print axioms ERH.isAbelianGalois_of_prime_finrank
+#print axioms ERH.extendedRiemannHypothesis_abelian_iff
+#print axioms ERH.extendedRiemannHypothesis_prime_layer_iff
+#print axioms ERH.primitiveArtinWeight_eq_zero_of_ramified_prime_degree

@@ -307,6 +307,15 @@ theorem dedekindZetaC_eq_prod_primitiveArtin {s : ℂ} (h₀ : 0 < s.re) (hs : s
       (primitiveRayCharacter_isPrimitive _ _) h₀ hs
 
 open Classical in
+/-- The base zeta function is the trivial factor in the continued relative abelian product. -/
+theorem dedekindZetaC_eq_mul_prod_nontrivialArtin {s : ℂ} (h₀ : 0 < s.re) (hs : s ≠ 1) :
+    dedekindZetaC L s = dedekindZetaC K s *
+      ∏ ψ ∈ Finset.univ.erase (1 : Gal(L/K) →* ℂˣ), heckeLFunctionC (primitiveArtinRayCharacter ψ) s := by
+  rw [dedekindZetaC_eq_prod_primitiveArtin (K := K) h₀ hs,
+    ← Finset.mul_prod_erase _ _ (Finset.mem_univ (1 : Gal(L/K) →* ℂˣ)),
+    heckeLFunctionC_primitiveArtin_one]
+
+open Classical in
 /-- At a point of the open strip, zeros transfer in both directions between the zeta function
 and its primitive Hecke factors, including at simultaneous zeros. -/
 theorem dedekindZetaC_eq_zero_iff_exists_primitiveArtin_zero
@@ -314,6 +323,18 @@ theorem dedekindZetaC_eq_zero_iff_exists_primitiveArtin_zero
     dedekindZetaC L s = 0 ↔ ∃ ψ : Gal(L/K) →* ℂˣ, heckeLFunctionC (primitiveArtinRayCharacter ψ) s = 0 := by
   have hs : s ≠ 1 := by rintro rfl; simp at h₁
   rw [dedekindZetaC_eq_prod_primitiveArtin (K := K) h₀ hs, Finset.prod_eq_zero_iff]
+  simp
+
+/-- In the open strip a zero of either the base zeta function or any nontrivial factor
+is a zero of the top zeta function. This also applies to simultaneous zeros. -/
+theorem dedekindZetaC_eq_zero_iff_base_or_nontrivialArtin_zero
+    {s : ℂ} (h₀ : 0 < s.re) (h₁ : s.re < 1) :
+    dedekindZetaC L s = 0 ↔ dedekindZetaC K s = 0 ∨
+      ∃ ψ : Gal(L/K) →* ℂˣ, ψ ≠ 1 ∧ heckeLFunctionC (primitiveArtinRayCharacter ψ) s = 0 := by
+  classical
+  have hs : s ≠ 1 := by rintro rfl; simp at h₁
+  rw [dedekindZetaC_eq_mul_prod_nontrivialArtin (K := K) h₀ hs, mul_eq_zero,
+    Finset.prod_eq_zero_iff]
   simp
 
 end ContinuedProduct
