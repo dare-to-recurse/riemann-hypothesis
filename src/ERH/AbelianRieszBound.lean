@@ -45,15 +45,6 @@ private theorem artinL_regular_one {ψ : Gal(E/ℚ) →* ℂˣ} (hψ : ψ ≠ 1)
   exact ⟨χ.character.analyticAt_LFunction (.inr hne),
     χ.character.LFunction_ne_zero_of_one_le_re (.inl hne) (by simp)⟩
 
-open Classical in
-private theorem dedekindZetaC_eq_mul_prod_nontrivialArtin {s : ℂ}
-    (h₀ : 0 < s.re) (h₁ : s ≠ 1) :
-    dedekindZetaC E s =
-      dedekindZetaC ℚ s * ∏ ψ ∈ (univ.erase (1 : Gal(E/ℚ) →* ℂˣ)), artinL ψ s := by
-  have h := dedekindZetaC_eq_prod_primitiveArtin (K := ℚ) (L := E) h₀ h₁
-  rw [← mul_prod_erase _ _ (mem_univ (1 : Gal(E/ℚ) →* ℂˣ)), heckeLFunctionC_primitiveArtin_one] at h
-  exact h
-
 private theorem logDeriv_mul_finset_prod {ι : Type*} {t : Finset ι}
     {A : ℂ → ℂ} {L : ι → ℂ → ℂ} {s : ℂ}
     (hA : AnalyticAt ℂ A s) (hA₀ : A s ≠ 0)
@@ -87,7 +78,7 @@ theorem eulerKroneckerConstant_eq_add_sum_primitiveArtin :
       dedekindZetaPoleRemoved ℚ z * ∏ ψ ∈ t, artinL ψ z
     rw [dedekindZetaPoleRemoved_apply_of_ne_one E hne,
       dedekindZetaPoleRemoved_apply_of_ne_one ℚ hne,
-      dedekindZetaC_eq_mul_prod_nontrivialArtin hz hne, mul_assoc]
+      dedekindZetaC_eq_mul_prod_nontrivialArtin (K := ℚ) hz hne, mul_assoc]
   have hE := (analyticAt_dedekindZetaPoleRemoved E 1).continuousAt
   have heq := (hE.eventuallyEq_nhds_iff_eventuallyEq_nhdsNE hP.continuousAt).mp hgerm
   have hlog := (logDeriv_congr_nhds heq).eq_of_nhds
