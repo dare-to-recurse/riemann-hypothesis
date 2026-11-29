@@ -11,6 +11,7 @@ import ERH.SymmetricThreeCosets
 import ERH.SymmetricThreeCharacters
 import ERH.SymmetricThreeFields
 import ERH.HeckeEquivalence
+import ERH.QuarticTwoFields
 import ERH.AbelianFactorization
 import ERH.RayHeckeContinuation
 import ERH.RayThetaCone
@@ -264,3 +265,11 @@ import ERH.Specification
 #print axioms ERH.extendedRiemannHypothesis_abelian_iff
 #print axioms ERH.extendedRiemannHypothesis_prime_layer_iff
 #print axioms ERH.primitiveArtinWeight_eq_zero_of_ramified_prime_degree
+
+#print axioms ERH.quarticTwoSplittingField_isGalois
+#print axioms ERH.nonempty_quarticTwoGaloisEquivDihedral
+#print axioms ERH.finrank_quarticTwoSplittingField
+#print axioms ERH.quarticTwoGaussianGenerator_sq
+#print axioms ERH.finrank_quarticTwoGaussianField
+#print axioms ERH.quarticTwoGaussianField_isGalois
+#print axioms ERH.finrank_over_quarticTwoGaussianField

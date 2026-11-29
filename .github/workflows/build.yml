@@ -395,7 +395,14 @@ jobs:
             ERH.isAbelianGalois_of_prime_finrank \
             ERH.extendedRiemannHypothesis_abelian_iff \
             ERH.extendedRiemannHypothesis_prime_layer_iff \
-            ERH.primitiveArtinWeight_eq_zero_of_ramified_prime_degree >> expected-erh-axioms.log
+            ERH.primitiveArtinWeight_eq_zero_of_ramified_prime_degree \
+            ERH.quarticTwoSplittingField_isGalois \
+            ERH.nonempty_quarticTwoGaloisEquivDihedral \
+            ERH.finrank_quarticTwoSplittingField \
+            ERH.quarticTwoGaussianGenerator_sq \
+            ERH.finrank_quarticTwoGaussianField \
+            ERH.quarticTwoGaussianField_isGalois \
+            ERH.finrank_over_quarticTwoGaussianField >> expected-erh-axioms.log
           # Lean wraps the axiom list for declarations with long names.
           if ! diff -u expected-erh-axioms.log <(sed -z 's/\n \+/ /g' erh-axioms.log); then
             echo "::error::The ERH axioms must match the expected lists."
