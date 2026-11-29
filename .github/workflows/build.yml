@@ -402,7 +402,13 @@ jobs:
             ERH.quarticTwoGaussianGenerator_sq \
             ERH.finrank_quarticTwoGaussianField \
             ERH.quarticTwoGaussianField_isGalois \
-            ERH.finrank_over_quarticTwoGaussianField >> expected-erh-axioms.log
+            ERH.finrank_over_quarticTwoGaussianField \
+            ERH.quarticTwoFourthRoot_pow_four \
+            ERH.quarticTwoGaussianField_adjoin_fourthRoot \
+            ERH.quarticTwoSplittingField_isCyclic_over_gaussian \
+            ERH.finranks_quarticTwoQuadraticField \
+            ERH.quarticTwoQuadraticField_isGalois \
+            ERH.quarticTwoSplittingField_isGalois_over_quadratic >> expected-erh-axioms.log
           # Lean wraps the axiom list for declarations with long names.
           if ! diff -u expected-erh-axioms.log <(sed -z 's/\n \+/ /g' erh-axioms.log); then
             echo "::error::The ERH axioms must match the expected lists."
